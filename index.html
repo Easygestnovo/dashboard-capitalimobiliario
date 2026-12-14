@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Capital Imobiliário</title>
+<style>
+:root{--bg:#f4f1eb;--card:#fff;--text:#121212;--muted:#6e6a63;--line:#e7dfd2;--soft:#f1ece3;--accent:#f5a703;--accent2:#ffbf3c;--black:#0b0b0b;}
+*{box-sizing:border-box} html,body{margin:0;padding:0;background:linear-gradient(180deg,#ebe6dd,#f5f3ee);color:var(--text);font-family:Manrope,Segoe UI,Arial,sans-serif;letter-spacing:0} button,select,input{font:inherit} img{max-width:100%;display:block}
+.app-shell{display:grid;grid-template-columns:285px minmax(0,1fr);min-height:100vh} .sidebar{background:linear-gradient(180deg,#050505,#111 62%,#181818);color:#fff;padding:22px 18px;border-right:1px solid rgba(255,255,255,.06);position:sticky;top:0;height:100vh;overflow:auto}
+.sidebar-brand{display:flex;flex-direction:column;gap:14px;margin-bottom:22px} .sidebar-logo{width:160px;max-height:82px;object-fit:contain;object-position:left center} .sidebar-kicker{display:block;margin-bottom:4px;font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:rgba(255,255,255,.58);font-weight:800} .sidebar-copy strong{display:block;font-size:20px;line-height:1.08;max-width:210px}
+.sidebar-nav{display:flex;flex-direction:column;gap:9px} .nav-group-label{margin:12px 4px 2px;color:rgba(255,255,255,.48);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.09em} .tab-btn{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:#f4f4f4;border-radius:18px;text-align:left;padding:15px 16px;font-weight:800;cursor:pointer;transition:.18s ease} .tab-btn.sub{margin-left:14px;padding:12px 14px;border-radius:14px;font-size:14px;background:rgba(255,255,255,.025)} .tab-btn:hover{transform:translateX(2px);background:rgba(255,255,255,.08)} .tab-btn.active{background:var(--accent);color:#111;border-color:transparent;box-shadow:0 10px 24px rgba(245,167,3,.22)}
+.main-shell{padding:18px 20px 28px;min-width:0} .hero-panel{position:relative;overflow:hidden;min-height:320px;border-radius:26px;background:#0b0b0b url("capital_investment_hero.png") 78% 50%/cover no-repeat;box-shadow:0 14px 38px rgba(20,17,12,.16)} .hero-panel:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.67) 40%,rgba(0,0,0,.1) 78%,rgba(0,0,0,.02))} .hero-content{position:relative;z-index:1;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:320px;padding:36px 34px} .hero-copy{max-width:760px} .hero-tag{display:inline-flex;padding:8px 12px;border-radius:999px;background:rgba(245,167,3,.14);border:1px solid rgba(245,167,3,.34);color:#ffd27a;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:800} .hero-content h1{margin:0 0 10px;color:#fff;font-size:46px;line-height:1;max-width:720px} .hero-content p{margin:0;color:rgba(255,255,255,.78);font-size:16px;line-height:1.45} .hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px} .meta-pill,.mini-pill{display:inline-flex;align-items:center;min-height:34px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800} .meta-pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#fff} .hero-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.action-btn{border:0;border-radius:16px;padding:14px 18px;cursor:pointer;font-weight:800} .action-btn.subtle{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.08)} .action-btn.accent{background:var(--accent);color:#111} .action-btn.small{padding:10px 14px;font-size:14px;color:#111;background:#fff;border:1px solid var(--line)}
+.content-stack{display:flex;flex-direction:column;gap:18px;margin-top:18px} .tab-panel{display:none} .tab-panel.active{display:block} .content-card,.filters-card,.kpi-card,.chart-card,.table-card,.placeholder-box,.cronograma-board{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(20,17,12,.045)} .content-card{padding:22px} .card-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px} .section-tag{display:inline-flex;padding:7px 11px;border-radius:999px;background:#fff5dc;color:#7a5600;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:9px} .card-heading h2{margin:0 0 7px;font-size:32px;line-height:1.06} .card-heading p,.table-header p,.placeholder-box p,.cronograma-header p{margin:0;color:var(--muted);line-height:1.45}
+.filters-card{padding:18px;margin-bottom:18px;background:#faf8f4} .filters-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px} .filters-grid label{display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:14px;font-weight:700} select,input{width:100%;background:#fff;border:1px solid #dfd6c7;border-radius:16px;padding:13px 14px;color:var(--text)} .filter-actions{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;color:var(--muted);font-weight:700}
+.kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px} .kpi-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))} .kpi-card{padding:15px 17px;display:flex;flex-direction:column;gap:7px} .kpi-card span{color:var(--muted);font-weight:700} .kpi-card strong{font-size:25px;line-height:1;font-weight:800}
+.chart-grid{display:grid;gap:18px;margin-bottom:18px} .chart-grid.two-col{grid-template-columns:repeat(2,minmax(0,1fr))} .chart-grid.single-col{grid-template-columns:1fr} .chart-card,.table-card{padding:20px} .chart-card h3,.table-card h3,.placeholder-box h3,.cronograma-header h3{margin:0 0 8px;font-size:24px} .bars{display:flex;flex-direction:column;gap:10px;margin-top:12px} .bar-row{display:grid;grid-template-columns:minmax(130px,1fr) 4fr auto;gap:10px;align-items:center} .bar-track{height:18px;background:#f3eadc;border-radius:999px;overflow:hidden} .bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px} .bar-value{font-weight:800;white-space:nowrap}
+.table-header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:14px} .table-header input{max-width:340px} .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:20px;background:#fff} table{width:100%;border-collapse:collapse;min-width:960px} thead th{position:sticky;top:0;background:#fbf8f2;z-index:1;text-align:left;padding:14px 12px;font-size:13px;text-transform:uppercase;letter-spacing:.03em} tbody td{padding:12px;border-top:1px solid #efe8de;vertical-align:top} td.num,th.num{text-align:right;white-space:nowrap} .table-footer{padding-top:12px;color:var(--muted);font-weight:700} .detail-link{color:#775300;font-weight:800;text-decoration:none}
+.placeholder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px} .placeholder-box{padding:22px} .placeholder-box.featured{background:linear-gradient(180deg,#fff8e8,#fff)} .placeholder-label{display:block;color:var(--muted);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em} .placeholder-box strong{display:block;margin-top:8px;font-size:42px;line-height:1;font-weight:800}
+.status-pill{display:inline-flex;align-items:center;min-height:30px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:900;background:#f1ece3;color:#38332b;white-space:nowrap} .status-pill.ok{background:#e9f7ee;color:#176236} .status-pill.warn{background:#fff5dc;color:#7a5600} .status-pill.bad{background:#ffe9e5;color:#8b2c17} .doc-stack{display:flex;flex-wrap:wrap;gap:7px;min-width:250px} .doc-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #e5dccd;border-radius:999px;padding:6px 9px;background:#fff;font-size:12px;font-weight:800;color:#302c26;text-decoration:none;white-space:nowrap} .doc-chip.ok{border-color:#b9e4c7;background:#f0fbf4;color:#176236} .doc-chip.warn{border-color:#f2d58a;background:#fff8e8;color:#7a5600} .doc-chip.missing{border-color:#f0b5a8;background:#fff1ed;color:#8b2c17} .download-list{display:flex;flex-wrap:wrap;gap:7px;min-width:170px} .download-link{display:inline-flex;align-items:center;border:0;border-radius:999px;padding:7px 10px;background:#111;color:#fff;font-size:12px;font-weight:900;text-decoration:none;white-space:nowrap;cursor:pointer} .download-link.disabled{background:#eee5d8;color:#756d63;pointer-events:none} .address-cell{min-width:280px;line-height:1.35} .process-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:18px} .process-summary-grid .chart-card{margin:0} .crm-editor{margin-bottom:18px;background:#fffdf8} .wide-field{display:flex;flex-direction:column;gap:8px;margin-top:14px;color:var(--muted);font-size:14px;font-weight:700} textarea{width:100%;min-height:92px;resize:vertical;background:#fff;border:1px solid #dfd6c7;border-radius:16px;padding:13px 14px;color:var(--text);font:inherit} .row-action{border:1px solid #dfd6c7;background:#fff;border-radius:999px;padding:8px 10px;font-weight:900;cursor:pointer;white-space:nowrap} .doc-upload-box{margin-top:14px;padding:16px;border:1px solid #eadfce;border-radius:18px;background:#fbf8f2} .attached-docs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .attached-doc{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #dfd6c7;border-radius:999px;background:#fff;font-size:12px;font-weight:800} .attached-doc button{border:0;background:#f1ece3;border-radius:999px;font-weight:900;cursor:pointer;padding:4px 7px}
+.ops-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px} .ops-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 20px rgba(20,17,12,.04)} .ops-card span{display:block;color:var(--muted);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.04em} .ops-card strong{display:block;margin-top:7px;font-size:28px;line-height:1} .ops-card small{display:block;margin-top:8px;color:var(--muted);line-height:1.35} .kanban-board{display:grid;grid-template-columns:repeat(5,minmax(230px,1fr));gap:12px;margin-bottom:18px;overflow:auto;padding-bottom:4px} .kanban-col{background:#fbf8f2;border:1px solid #eadfce;border-radius:18px;padding:12px;min-height:250px} .kanban-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-weight:900} .kanban-count{background:#111;color:#fff;border-radius:999px;padding:4px 8px;font-size:12px} .property-card{width:100%;text-align:left;border:1px solid #e0d6c8;background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;cursor:pointer;box-shadow:0 6px 14px rgba(20,17,12,.035)} .property-card:hover{border-color:#d6a018;box-shadow:0 8px 20px rgba(20,17,12,.08)} .property-card strong{display:block;font-size:15px;line-height:1.2;margin-bottom:5px} .property-card span{display:block;color:var(--muted);font-size:12px;line-height:1.35} .card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px} .mini-tag{display:inline-flex;border-radius:999px;background:#f1ece3;padding:5px 8px;font-size:11px;font-weight:900;color:#38332b} .mini-tag.bad{background:#fff1ed;color:#8b2c17} .mini-tag.warn{background:#fff8e8;color:#7a5600} .mini-tag.ok{background:#f0fbf4;color:#176236} .operation-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr);gap:18px;align-items:start} .doc-check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px} .doc-check-item{display:flex;flex-direction:column;gap:7px;background:#fff;border:1px solid #eadfce;border-radius:14px;padding:11px} .doc-check-item span{font-weight:900;color:#2d2922} .work-list{display:flex;flex-direction:column;gap:10px} .work-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border:1px solid #eadfce;border-radius:16px;background:#fff;padding:12px} .work-item strong{display:block;margin-bottom:3px} .work-item small{color:var(--muted)} .empty-note{padding:16px;border:1px dashed #dccfbc;border-radius:16px;background:#fffdf8;color:var(--muted);font-weight:700}
+.inline-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px} .inline-tab{border:1px solid #dfd6c7;background:#fff;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer;color:#2b281f} .inline-tab.active{background:var(--black);border-color:var(--black);color:#fff} .inline-panel{display:none} .inline-panel.active{display:block}
+.cronograma-board{padding:22px;background:linear-gradient(180deg,#fffaf0,#fff)} .cronograma-header{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin-bottom:18px} .cronograma-stages-mini{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end} .cronograma-grid{display:grid;grid-template-columns:150px repeat(5,minmax(190px,1fr));gap:10px;align-items:stretch} .cronograma-corner,.cronograma-team{border-radius:16px;background:var(--accent);color:#111;font-weight:900;display:flex;align-items:center;justify-content:center;min-height:86px;padding:14px;text-align:center} .cronograma-phase{border-radius:16px;background:var(--black);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;min-height:70px;padding:14px;text-align:center;font-size:13px;line-height:1.25} .cronograma-cell{border:1px solid #e5dccd;border-radius:16px;background:#fff;min-height:140px;padding:16px 14px;display:flex;flex-direction:column;gap:8px} .cronograma-cell strong{font-size:15px;line-height:1.25;color:#121212} .cronograma-cell span{color:#2e2a23;line-height:1.35;font-size:13px} .cronograma-cell--muted{background:#fbf8f2} .cronograma-cell--muted strong,.cronograma-cell--muted span{color:#776f64}
+@media(max-width:1400px){.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.filters-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.process-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.operation-grid{grid-template-columns:1fr}} @media(max-width:1180px){.app-shell{grid-template-columns:1fr}.sidebar{position:relative;height:auto;border-right:0}.main-shell{padding:16px}.hero-content{flex-direction:column;align-items:flex-start}.cronograma-grid{grid-template-columns:1fr}} @media(max-width:860px){.hero-content h1{font-size:38px}.card-heading h2{font-size:30px}.filters-grid,.kpi-grid,.kpi-grid.four,.chart-grid.two-col,.placeholder-grid,.process-summary-grid,.ops-strip,.doc-check-grid{grid-template-columns:1fr}.table-header{flex-direction:column}}
+
+.procedure-banner{background:#111;color:#fff;border-left:6px solid var(--accent);border-radius:18px;padding:18px 22px;margin:0 0 18px} .procedure-banner strong{font-size:20px} .procedure-banner p{margin:7px 0 0;line-height:1.5} .procedure-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px} .procedure-grid .ops-card strong{font-size:25px} .procedure-note{color:var(--muted);font-size:14px;line-height:1.5;margin:12px 0} .procedure-card{border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 14px;background:#fff} .procedure-card h3{margin:0 0 12px;font-size:23px} .procedure-card h4{margin:0 0 8px;font-size:16px} .procedure-card li,.procedure-card p{line-height:1.55} .procedure-card li{margin:7px 0} .procedure-card ul,.procedure-card ol{padding-left:22px} .procedure-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} .procedure-columns>div{background:#faf8f4;border:1px solid var(--line);border-radius:12px;padding:14px} .procedure-table{overflow:auto;border:1px solid var(--line);border-radius:12px} .procedure-table table{min-width:0} .procedure-timeline{display:grid;gap:9px} .procedure-timeline>div{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:12px 15px;background:#faf8f4;border-left:4px solid var(--accent);border-radius:10px;line-height:1.5} .procedure-flow{background:#fff5dc;border-radius:12px;padding:14px;line-height:1.6;font-weight:800;margin:12px 0} @media(max-width:1000px){.procedure-grid{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:700px){.procedure-columns,.procedure-timeline>div{grid-template-columns:1fr} .procedure-card{padding:14px}}
+
+.ci-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px} .ci-top label,.ci-search label{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--muted)} .ci-top select{min-width:160px;padding:9px 12px} .ci-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap} .ci-local{background:#fff5dc;color:#775300;padding:10px 14px;border-radius:10px;font-size:13px} .ci-notice{color:#176236;font-weight:700;min-height:18px;margin:8px 0} .ci-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px} .ci-modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px} .ci-module{text-align:left;display:grid;grid-template-columns:42px 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:12px;row-gap:4px;background:white;border:1px solid var(--line);border-radius:16px;padding:17px;cursor:pointer;color:var(--text);min-height:98px} .ci-module:hover,.ci-module:focus-visible{border-color:var(--accent);background:#fffaf0} .ci-icon{grid-row:1/span 2;display:grid;place-items:center;align-self:center;width:42px;height:42px;border-radius:12px;background:#fff2d4;color:#916400;font-size:24px;font-weight:800} .ci-module strong{font-size:16px} .ci-module small{grid-column:2;color:var(--muted);font-size:13px} .ci-enter{grid-column:3;grid-row:1/span 2;font-size:12px;font-weight:800;color:#916400} .ci-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 12px} .ci-section-title h3{font-size:23px;margin:0} .ci-section-title span{font-size:13px;color:var(--muted)} .ci-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px} .ci-fields label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-weight:700;font-size:13px} .ci-editor{background:#fffaf0;border:1px solid #eadfce;border-radius:17px;padding:16px;margin-bottom:18px} .ci-editor .ci-actions{margin-top:14px} .ci-search{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0} .ci-search input{max-width:420px} .ci-search span{color:var(--muted);font-size:13px} .ci-table table{min-width:850px} #ciRosterPanel{margin-top:24px} [hidden]{display:none!important} @media(max-width:860px){.ci-kpis,.ci-fields{grid-template-columns:repeat(2,minmax(0,1fr))} .ci-modules{grid-template-columns:1fr} .ci-top label,.ci-search label{flex-wrap:wrap}} @media(max-width:480px){.ci-fields{grid-template-columns:1fr} .ci-module{grid-template-columns:38px 1fr} .ci-enter{display:none}}
+</style>
+</head>
+<body>
+<dialog id="capital-entry" aria-labelledby="capital-entry-title" style="width:min(420px,90vw);border:1px solid #e7dfd2;border-radius:20px;padding:24px;color:#121212">
+<form id="capital-entry-form">
+<div style="display:grid;place-items:center;background:#111;border-radius:12px;padding:14px;margin-bottom:16px"><img id="capital-entry-logo" src="capital_logo.png" alt="Capital Imobili&#225;rio" style="width:160px;max-width:100%;height:auto"></div>
+<h1 id="capital-entry-title" style="font-size:24px;margin-top:0">Capital Imobiliário</h1>
+<label for="capital-entry-password">Palavra-passe da demonstração</label>
+<input id="capital-entry-password" type="password" required autofocus style="margin:8px 0 12px">
+<p id="capital-entry-status" role="status" style="color:#8b2c17"></p>
+<button class="action-btn accent" type="submit">Entrar</button>
+</form>
+</dialog>
+<div class="app-shell" hidden>
+<aside class="sidebar">
+<div class="sidebar-brand"><img class="sidebar-logo" src="capital_logo.png" alt="Capital Imobiliário"><div class="sidebar-copy"><span class="sidebar-kicker">Versão de demonstração</span><strong>Capital Imobiliário</strong></div></div>
+<nav class="sidebar-nav">
+<button class="tab-btn" data-tab="cronograma">Cronograma</button>
+<button class="tab-btn active" data-tab="indicadores-leads">Indicadores de Leads</button>
+<button class="tab-btn" data-tab="procedimentos">Procedimentos</button>
+<button class="tab-btn" data-tab="gestao-processual">Gestão Processual</button>
+<button class="tab-btn" data-tab="protocolos-parceiros">Protocolos / Parceiros</button>
+<button class="tab-btn" data-tab="investidores">Investidores</button>
+<button class="tab-btn" data-tab="direcao">Direcção</button>
+</nav></aside>
+<div class="main-shell"><p role="status" style="padding:10px 14px;background:#fff5dc;color:#775300;border-radius:10px">Demonstração pública. Use apenas dados e documentos fictícios.</p>
+<header class="hero-panel"><div class="hero-content"><div class="hero-copy"><h1>Dashboard Capital Imobiliário</h1><p>Visão executiva de leads, campanhas, frentes comerciais e custos comuns.</p><div class="hero-meta"><span class="meta-pill">Atualizado: 11/12/2026 12:42</span></div></div></div></header>
+<main class="content-stack">
+
+<section class="tab-panel" id="tab-cronograma"><article class="content-card"><div class="card-heading"><div><div class="section-tag">Estrutura operacional</div><h2>Modelo Operacional - Capital Imobiliário</h2><p>Carteira de investimento, negociação, compra e venda de imóvel.</p></div></div><div class="cronograma-board"><div class="cronograma-header"><div><h3 id="cronogramaTitle">Modelo Operacional - Capital Imobiliário (Carteira de Investimento)</h3><p id="cronogramaSubtitle">Negociação - Compra e Venda de Imóvel</p></div><div class="cronograma-stages-mini" id="cronogramaStagesMini"></div></div><div class="cronograma-grid" id="cronogramaGrid"></div></div></article></section>
+<section class="tab-panel active" id="tab-indicadores-leads"><article class="content-card"><div class="card-heading"><div><div class="section-tag">Separador principal</div><h2>Indicadores de Leads</h2><p>Oportunidades de compra com filtros, indicadores, campanhas, zonas, equipas, evolução temporal e detalhe operacional.</p></div></div><div class="inline-tabs lead-subnav"><button class="inline-tab active" data-subtab="indicadores-leads">Geral</button><button class="inline-tab" data-subtab="campanhas">Campanhas Digitais</button><button class="inline-tab" data-subtab="herancas">Heranças</button><button class="inline-tab" data-subtab="processos-executivos">Processos Executivos</button><button class="inline-tab" data-subtab="pipeline-etapas">Pipeline / Etapas</button><button class="inline-tab" data-subtab="zonas-geografia">Zonas Geográficas</button></div><section class="filters-card"><div class="filters-grid"><label><span>Ano</span><select id="filterAno"></select></label><label><span>Mês</span><select id="filterMes"></select></label><label><span>Gestão</span><select id="filterGestao"></select></label><label><span>Loja</span><select id="filterLoja"></select></label><label><span>Responsável</span><select id="filterResponsavel"></select></label><label><span>Estado</span><select id="filterEstado"></select></label><label><span>Etapa</span><select id="filterEtapa"></select></label><label><span>Equipa</span><select id="filterEquipa"></select></label><label><span>SubOrigem</span><select id="filterSubOrigem"></select></label></div><div class="filter-actions"><div id="activeFiltersLabel"></div><div><button id="exportLeadCsv" class="action-btn small">Exportar CSV</button> <button id="exportLeadXls" class="action-btn small">Exportar Excel</button> <button id="btnReset" class="action-btn small">Limpar filtros</button></div></div></section><section class="kpi-grid" id="leadKpis"></section><section class="chart-grid two-col"><article class="chart-card"><h3>Distribuição por Mês</h3><div class="bars" id="chartMeses"></div></article><article class="chart-card"><h3>Estado da Oportunidade</h3><div class="bars" id="chartEstado"></div></article></section><section class="chart-grid two-col"><article class="chart-card"><h3>Top Etapas</h3><div class="bars" id="chartEtapa"></div></article><article class="chart-card"><h3>SubOrigem</h3><div class="bars" id="chartSubOrigem"></div></article></section><section class="chart-grid two-col"><article class="chart-card"><h3>Campanha Principal</h3><div class="bars" id="chartCampanhas"></div></article><article class="chart-card"><h3>Equipas</h3><div class="bars" id="chartEquipas"></div></article></section><section class="table-card"><div class="table-header"><div><h3>Detalhe operacional</h3><p>Linhas filtradas a partir do Excel.</p></div><input id="tableSearch" type="search" placeholder="Pesquisar referência, gestão, loja, responsável, campanha, zona, etapa..."></div><div class="table-wrap"><table><thead><tr><th>Referência</th><th>Data</th><th>Gestão</th><th>Loja</th><th>Responsável</th><th>Estado</th><th>Etapa</th><th>SubOrigem</th><th>Campanhas</th><th>Zona</th></tr></thead><tbody id="detailTableBody"></tbody></table></div><div class="table-footer"><span id="tableCount"></span></div></section></article></section>
+<section class="tab-panel" id="tab-herancas"><article class="content-card"><div class="card-heading"><div><div class="section-tag">Indicadores de Leads</div><h2>Heranças</h2><p>Métricas específicas das campanhas e oportunidades associadas a Heranças.</p></div></div><div class="inline-tabs lead-subnav"><button class="inline-tab" data-subtab="indicadores-leads">Geral</button><button class="inline-tab" data-subtab="campanhas">Campanhas Digitais</button><button class="inline-tab active" data-subtab="herancas">Heranças</button><button class="inline-tab" data-subtab="processos-executivos">Processos Executivos</button><button class="inline-tab" data-subtab="pipeline-etapas">Pipeline / Etapas</button><button class="inline-tab" data-subtab="zonas-geografia">Zonas Geográficas</button></div><div class="kpi-grid four" id="herancasKpis"></div><section class="chart-grid two-col"><article class="chart-card"><h3>Etapas Heranças</h3><div class="bars" id="herancasEtapas"></div></article><article class="chart-card"><h3>Responsáveis Heranças</h3><div class="bars" id="herancasResp"></div></article></section><section class="table-card"><div class="table-header"><div><h3>Detalhe Heranças</h3><p>Registos cuja etiqueta contém Heranças.</p></div></div><div class="table-wrap"><table><thead><tr><th>Referência</th><th>Mês</th><th>Estado</th><th>Etapa</th><th>Responsável</th><th>Campanhas</th></tr></thead><tbody id="herancasRows"></tbody></table></div></section></article></section>
+<section class="tab-panel" id="tab-custos"><article class="content-card"><div class="card-heading"><div><div class="section-tag">Separador de custos</div><h2>Custos</h2></div></div><section class="filters-card"><div class="filters-grid"><label><span>Ano</span><select id="costYear"></select></label><label><span>Mes</span><select id="costMonth"></select></label><label><span>Gestao</span><select id="costMgmt"></select></label><label><span>Pesquisar</span><input id="costSearch" placeholder="fornecedor, centro, referencia"></label></div><div class="filter-actions"><span id="costExportLabel"></span><div><button id="exportCostAllocTop" class="action-btn small">Exportar custos</button> <button id="exportCostLeadsTop" class="action-btn small">Exportar leads</button> <button id="exportCostDetailTop" class="action-btn small">Exportar detalhe</button> <button id="costReset" class="action-btn small">Limpar filtros</button></div></div></section><section class="kpi-grid four" id="costKpis"></section><section class="table-card"><div class="table-header"><div><h3>Custos por chefe / Gestão</h3><p>Totais imputados no filtro atual.</p></div><div><button id="exportCostAlloc" class="action-btn small">Exportar custos</button> <button id="exportCostLeads" class="action-btn small">Exportar leads</button> <button id="exportCostDetail" class="action-btn small">Exportar detalhe</button></div></div><div class="table-wrap"><table><thead><tr><th>Gestao</th><th class="num">Leads usadas</th><th class="num">Peso</th><th class="num">Custos imputados</th><th class="num">Custo / lead</th></tr></thead><tbody id="costChiefRows"></tbody></table></div></section><section class="chart-grid two-col"><article class="chart-card"><h3>Custos por Centro</h3><div class="bars" id="costCenters"></div></article><article class="chart-card"><h3>Controlo Mensal</h3><div class="bars" id="costMonthlyBars"></div></article></section><section class="table-card"><div class="table-header"><div><h3>Distribuicao mensal</h3><p>Base mensal de leads e custos.</p></div></div><div class="table-wrap"><table><thead><tr><th>Ano</th><th>Mes</th><th>Gestao</th><th class="num">Leads</th><th class="num">Total leads mes</th><th class="num">Peso</th><th class="num">Custo comum</th><th class="num">Custo imputado</th></tr></thead><tbody id="costAllocationRows"></tbody></table></div></section></article></section>
+<section class="tab-panel" id="tab-processos-executivos"><article class="content-card"><div class="card-heading"><div><div class="section-tag">Indicadores de Leads</div><h2>Processos Executivos</h2><p>Indicadores associados a processos executivos e execução.</p></div></div><div class="inline-tabs lead-subnav"><button class="inline-tab" data-subtab="indicadores-leads">Geral</button><button class="inline-tab" data-subtab="campanhas">Campanhas Digitais</button><button class="inline-tab" data-subtab="herancas">Heranças</button><button class="inline-tab active" data-subtab="processos-executivos">Processos Executivos</button><button class="inline-tab" data-subtab="pipeline-etapas">Pipeline / Etapas</button><button class="inline-tab" data-subtab="zonas-geografia">Zonas Geográficas</button></div><div class="kpi-grid four" id="execKpis"></div><section class="chart-grid two-col"><article class="chart-card"><h3>SubOrigem</h3><div class="bars" id="execSub"></div></article><article class="chart-card"><h3>Etapas</h3><div class="bars" id="execEtapas"></div></article></section></article></section>
+<section class="tab-panel" id="tab-duplicacoes"><article class="content-card"><div class="card-heading"><div><div class="section-tag">Separador 5</div><h2>Duplicacoes</h2><p>Controlo de referencias e campanhas repetidas.</p></div></div><div class="kpi-grid four" id="dupKpis"></div><section class="table-card"><div class="table-header"><div><h3>Leads com mais de uma campanha</h3><p>Sobreposicao de campanhas por lead.</p></div></div><div class="table-wrap"><table><thead><tr><th>Referencia</th><th>Estado</th><th>Equipa</th><th>Campanhas</th></tr></thead><tbody id="dupRows"></tbody></table></div></section></article></section>
+<section class="tab-panel" id="tab-campanhas"><article class="content-card"><div class="card-heading"><div><div class="section-tag">Indicadores de Leads</div><h2>Campanhas Digitais</h2><p>Leitura estratégica de campanhas, repetição e captação.</p></div></div><div class="inline-tabs lead-subnav"><button class="inline-tab" data-subtab="indicadores-leads">Geral</button><button class="inline-tab active" data-subtab="campanhas">Campanhas Digitais</button><button class="inline-tab" data-subtab="herancas">Heranças</button><button class="inline-tab" data-subtab="processos-executivos">Processos Executivos</button><button class="inline-tab" data-subtab="pipeline-etapas">Pipeline / Etapas</button><button class="inline-tab" data-subtab="zonas-geografia">Zonas Geográficas</button></div><section class="kpi-grid four" id="campaignKpis"></section><section class="chart-grid two-col"><article class="chart-card"><h3>Top Campanhas</h3><div class="bars" id="campaignTop"></div></article><article class="chart-card"><h3>Nível de repetição</h3><div class="bars" id="campaignRepeat"></div></article></section><section class="table-card"><div class="table-header"><div><h3>Leads Repetidos</h3><p>Referências com sobreposição de campanhas.</p></div></div><div class="table-wrap"><table><thead><tr><th>Referência</th><th>Campanhas</th><th>Estado</th><th>Zona</th></tr></thead><tbody id="campaignRows"></tbody></table></div></section></article></section>
+<section class="tab-panel" id="tab-pipeline-etapas"><article class="content-card"><div class="card-heading"><div><div class="section-tag">Indicadores de Leads</div><h2>Pipeline / Etapas</h2><p>Funil e distribuição por etapa.</p></div></div><div class="inline-tabs lead-subnav"><button class="inline-tab" data-subtab="indicadores-leads">Geral</button><button class="inline-tab" data-subtab="campanhas">Campanhas Digitais</button><button class="inline-tab" data-subtab="herancas">Heranças</button><button class="inline-tab" data-subtab="processos-executivos">Processos Executivos</button><button class="inline-tab active" data-subtab="pipeline-etapas">Pipeline / Etapas</button><button class="inline-tab" data-subtab="zonas-geografia">Zonas Geográficas</button></div><div class="kpi-grid four" id="pipelineKpis"></div><section class="chart-grid single-col"><article class="chart-card"><h3>Funil por Etapa</h3><div class="bars" id="pipelineBars"></div></article></section></article></section>
+<section class="tab-panel" id="tab-zonas-geografia"><article class="content-card"><div class="card-heading"><div><div class="section-tag">Indicadores de Leads</div><h2>Zonas Geográficas</h2><p>Distribuição territorial e leitura geográfica.</p></div></div><div class="inline-tabs lead-subnav"><button class="inline-tab" data-subtab="indicadores-leads">Geral</button><button class="inline-tab" data-subtab="campanhas">Campanhas Digitais</button><button class="inline-tab" data-subtab="herancas">Heranças</button><button class="inline-tab" data-subtab="processos-executivos">Processos Executivos</button><button class="inline-tab" data-subtab="pipeline-etapas">Pipeline / Etapas</button><button class="inline-tab active" data-subtab="zonas-geografia">Zonas Geográficas</button></div><div class="kpi-grid four" id="geoKpis"></div><section class="chart-grid two-col"><article class="chart-card"><h3>Distritos / Zonas</h3><div class="bars" id="geoZones"></div></article><article class="chart-card"><h3>Natureza dos imóveis</h3><div class="bars" id="geoNature"></div></article></section></article></section>
+<section class="tab-panel" id="tab-gestao-processual"><article class="content-card"><div class="card-heading"><div><div class="section-tag">Centro de operações</div><h2>Gestão Processual</h2><p>Prioridades de trabalho, documentação em falta e imóveis prontos para avançar.</p></div></div><div class="inline-tabs process-subnav"><button class="inline-tab active" data-subtab="gestao-processual">Geral</button><button class="inline-tab" data-subtab="processos-imoveis-arquivo">Processos de Imóveis</button></div><section class="ops-strip" id="processOpsStrip"></section><section class="process-summary-grid"><article class="chart-card"><h3>Estado operacional</h3><div class="bars" id="processOverviewEstados"></div></article><article class="chart-card"><h3>Documentação</h3><div class="bars" id="processOverviewDocs"></div></article><article class="chart-card"><h3>Sócios</h3><div class="bars" id="processOverviewSocios"></div></article></section><section class="table-card"><div class="table-header"><div><h3>Trabalho prioritário</h3><p>Imóveis que pedem ação da equipa, começando pela documentação em falta.</p></div><button class="action-btn small" data-subtab="processos-imoveis-arquivo">Abrir processos</button></div><div class="work-list" id="processWorkList"></div></section></article></section>
+<section class="tab-panel" id="tab-processos-imoveis-arquivo"><article class="content-card"><div class="card-heading"><div><div class="section-tag">CRM operacional</div><h2>Processos de Imóveis</h2><p>Criação, atualização, documentação e acompanhamento diário dos imóveis.</p></div></div><div class="inline-tabs process-subnav"><button class="inline-tab" data-subtab="gestao-processual">Geral</button><button class="inline-tab active" data-subtab="processos-imoveis-arquivo">Processos de Imóveis</button></div><section class="filters-card"><div class="filters-grid"><label><span>Estado</span><select id="propertyEstado"></select></label><label><span>Documentação</span><select id="propertyDocs"></select></label><label><span>Distrito</span><select id="propertyDistrito"></select></label><label><span>Concelho</span><select id="propertyConcelho"></select></label><label><span>Natureza</span><select id="propertyNatureza"></select></label><label><span>Sócio</span><select id="propertySocio"></select></label><label><span>Firma</span><select id="propertyFirma"></select></label><label><span>Pesquisar</span><input id="propertySearch" placeholder="ref, morada, estado, documento, sócio..."></label></div><div class="filter-actions"><span id="propertyFilterLabel"></span><div><button id="newProperty" class="action-btn small">Novo imóvel</button> <button id="exportProperties" class="action-btn small">Exportar Excel</button> <button id="propertyReset" class="action-btn small">Limpar filtros</button></div></div></section><section class="kpi-grid four" id="propertyKpis"></section><section class="kanban-board" id="propertyKanban"></section><section class="operation-grid"><section class="content-card crm-editor"><div class="card-heading"><div><h3 id="propertyFormTitle">Novo imóvel</h3><p>Atualiza a ficha, a próxima ação e a documentação.</p></div><div><button id="deleteProperty" class="action-btn small">Eliminar</button></div></div><div class="filters-grid"><label><span>REF</span><input id="crmRef" placeholder="CI235"></label><label><span>Estado operacional</span><select id="crmOperacional"><option>Por tratar</option><option>Docs em falta</option><option>Em validação</option><option>Pronto para venda</option><option>Vendido/Fechado</option></select></label><label><span>Prioridade</span><select id="crmPrioridade"><option>Normal</option><option>Alta</option><option>Urgente</option><option>Baixa</option></select></label><label><span>Estado comercial</span><input id="crmEstado" placeholder="Disponível, Brevemente, Vendido..."></label><label><span>Nome do imóvel</span><input id="crmImovel" placeholder="T3 Barreiro"></label><label><span>Natureza</span><input id="crmNatureza" placeholder="Apartamento"></label><label><span>Tipologia</span><input id="crmTipologia" placeholder="T3"></label><label><span>Fotos</span><input id="crmFotos" placeholder="SIM / NÃO"></label><label><span>Distrito</span><input id="crmDistrito" placeholder="Setúbal"></label><label><span>Concelho</span><input id="crmConcelho" placeholder="Barreiro"></label><label><span>Firma</span><input id="crmFirma" placeholder="PO"></label><label><span>Sócio</span><input id="crmSocio" placeholder="CM"></label><label><span>Referência Easy</span><input id="crmEasy" placeholder="HUB..."></label><label><span>Referência Opty</span><input id="crmOpty" placeholder="CI_..."></label></div><label class="wide-field"><span>Morada</span><input id="crmMorada" placeholder="Morada completa"></label><label class="wide-field"><span>Próxima ação</span><input id="crmProximaAcao" placeholder="Ex.: pedir CE ao sócio, validar CRP, agendar fotos..."></label><label class="wide-field"><span>Notas internas</span><textarea id="crmNotas" placeholder="Notas de acompanhamento do processo"></textarea></label><label class="wide-field"><span>Resumo de documentação</span><textarea id="crmDocumentacao" placeholder="SIM ou Em falta: CE, CPU, Plantas..."></textarea></label><section><h3>Checklist documental</h3><div class="doc-check-grid" id="crmDocChecklist"></div></section><section class="doc-upload-box"><div class="filters-grid"><label><span>Tipo de documento</span><select id="crmDocType"></select></label><label><span>Ficheiro</span><input id="crmDocFiles" type="file" multiple></label></div><div class="filter-actions"><span id="crmDocLabel">Documentos guardados no imóvel selecionado.</span><div><button id="addCrmDocs" class="action-btn small">Adicionar documentos</button></div></div><div class="attached-docs" id="crmDocList"></div></section><div class="filter-actions"><span id="propertySaveLabel"></span><div><button id="saveProperty" class="action-btn accent">Guardar imóvel</button></div></div></section><section class="table-card"><div class="table-header"><div><h3>Lista de processos</h3><p>Vista completa para pesquisa e exportação.</p></div></div><div class="table-wrap"><table><thead><tr><th>Ação</th><th>REF</th><th>Imóvel</th><th>Localização</th><th>Operacional</th><th>Prioridade</th><th>Documentação</th><th>Downloads</th><th>Easy</th><th>Opty</th><th>Firma</th><th>Sócio</th></tr></thead><tbody id="propertyRows"></tbody></table></div><div class="table-footer"><span id="propertyTableCount"></span></div></section></section></article></section>
+<section class="tab-panel" id="tab-protocolos-parceiros"><article class="content-card"><div class="card-heading"><div><div class="section-tag">Centro operacional</div><h2>Protocolos / Parceiros</h2><p>O seu espaço de trabalho para desenvolvimento de negócio.</p></div></div><div id="ciOpsHost"></div><div id="ciRosterPanel" hidden><section class="ops-strip"><article class="ops-card"><span>Parceiros na base</span><strong id="partnerCount">0</strong><small>Registos importados</small></article><article class="ops-card"><span>Ativos na origem</span><strong id="partnerActive">0</strong><small>Estado histórico</small></article><article class="ops-card"><span>Com EasyGest Finance</span><strong id="partnerCredit">0</strong><small>Segundo a origem</small></article><article class="ops-card"><span>Leads sinalizadas</span><strong id="countParceiros">0</strong><small>Leads associadas a parceiros</small></article></section><section class="table-card"><div class="table-header"><div><h3>Carteira de protocolos</h3><p id="partnerSource"></p></div></div><div class="filters-grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><label>Pesquisar<input id="partnerQuery" placeholder="Empresa, marca, AMI, zona"></label><label>Estado<select id="partnerStatus"><option value="">Todos</option></select></label><label>Protocolo EasyGest Finance<select id="partnerFinance"><option value="">Todos</option></select></label></div><div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Empresa</th><th>Marca</th><th>AMI</th><th>Concelho</th><th>Distrito</th><th>Estado</th><th>EasyGest Finance</th><th>Fecho parceria</th></tr></thead><tbody id="partnerRows"></tbody></table></div><div class="table-footer" id="partnerCountFiltered"></div><p class="procedure-note">Consulta de base histórica. Confirmar vigência e atualizar com a tabela oficial antes de decisões comerciais. A edição simultânea e os registos de acompanhamento dependem da integração Central.</p></section></div></article></section>
+<section class="tab-panel" id="tab-procedimentos">
+<article class="content-card">
+<div class="card-heading"><div><div class="section-tag">Manual operacional</div><h2>Procedimentos</h2><p>Manual operacional e comercial: transformar contactos, visitas e Open Houses em negócios e protocolos ativos.</p></div><span class="status-pill warn">Proposta para validação</span></div>
+
+<div class="procedure-banner"><strong>Regra de ouro</strong><p>Todo o contacto tem um resultado, uma próxima ação, um prazo e uma gestora responsável. Nenhum negócio ativo fica sem acompanhamento.</p></div>
+<section class="filters-card"><label class="wide-field" style="margin:0"><span>Pesquisar procedimentos, prazos ou tarefas</span><input disabled id="procedureSearch" placeholder="Ex.: Open House, crédito, CPCV, parceiro inativo"></label><label class="wide-field"><span>Tema</span><select id="procedureTheme"><option value="">Escolher um tema</option><option value="parceiros">Parceiros e protocolos de mediação</option><option value="openhouse">Open Houses, visitas e chaves</option><option value="credito">EasyGest Finance e crédito</option><option value="negocio">Negócios, propostas e escrituras</option><option value="documentos">Imóveis e documentação</option><option value="comunicacao">Comunicação e minutas</option><option value="gestao">Gestão de recursos e produtividade</option><option value="especificos">Casos específicos e pós-venda</option></select></label><div class="filter-actions"><span id="procedureCount" role="status"></span><button class="action-btn small" id="procedureReset" type="button">Limpar pesquisa</button></div></section>
+<div id="procedureList"></div>
+<p class="procedure-note">Os procedimentos internos estão disponíveis na versão de trabalho.</p>
+</article></section>
+<section class="tab-panel" id="tab-investidores"><article class="content-card"><div class="card-heading"><div><div class="section-tag">Área operacional</div><h2>Investidores</h2><p>Espaço preparado para gerir investidores, preferências de compra, propostas enviadas e seguimento.</p></div></div><section class="ops-strip"><article class="ops-card"><span>Carteira</span><strong>0</strong><small>Ainda sem base própria ligada.</small></article><article class="ops-card"><span>Próximo desenho</span><strong>CRM</strong><small>Perfil, budget, zonas, rentabilidade alvo e imóveis enviados.</small></article><article class="ops-card"><span>Estado comercial</span><strong>Pipeline</strong><small>Contactado, interessado, proposta enviada, negociação e fechado.</small></article></section><section class="table-card"><div class="table-header"><div><h3>Modelo de trabalho sugerido</h3><p>Este separador pode ser construído como carteira comercial, não como relatório.</p></div></div><div class="work-list"><div class="work-item"><div><strong>Ficha de investidor</strong><small>Contacto, critérios, origem, responsável e notas.</small></div><span class="status-pill warn">Preparado</span></div><div class="work-item"><div><strong>Matching com imóveis</strong><small>Imóveis compatíveis com budget, zona e rentabilidade.</small></div><span class="status-pill warn">Preparado</span></div><div class="work-item"><div><strong>Seguimento</strong><small>Próxima ação, data de contacto e estado da proposta.</small></div><span class="status-pill warn">Preparado</span></div></div></section></article></section>
+<section class="tab-panel" id="tab-direcao"><article class="content-card"><div class="card-heading"><div><div class="section-tag">Direção</div><h2>Direção - Custos</h2><p>Agência e gestores separados com base na distribuição de custos já calculada a partir das leads atribuídas.</p></div></div><div class="inline-tabs" id="directionTabs"></div><section class="filters-card"><div class="filters-grid"><label><span>Gestão</span><select id="directionGestao"></select></label><label><span>Loja</span><select id="directionLoja"></select></label><label><span>Responsável</span><select id="directionResponsavel"></select></label><label><span>Pesquisar</span><input id="directionSearch" placeholder="gestão, loja, responsável, referência"></label></div><div class="filter-actions"><span id="directionFilterLabel"></span><div><button id="exportDirectionCosts" class="action-btn small">Exportar custos</button> <button id="exportDirectionLeads" class="action-btn small">Exportar leads</button> <button id="directionReset" class="action-btn small">Limpar filtros</button></div></div></section><section class="kpi-grid four" id="directionKpis"></section><section class="chart-grid two-col"><article class="chart-card"><h3>Custos por Centro</h3><div class="bars" id="directionCenters"></div></article><article class="chart-card"><h3>Custos por Mês</h3><div class="bars" id="directionMonthly"></div></article></section><section class="table-card"><div class="table-header"><div><h3 id="directionTableTitle">Detalhe de custos</h3><p id="directionTableSubtitle">Resumo imputado para a seleção atual.</p></div></div><div class="table-wrap"><table><thead><tr><th>Ano</th><th>Mês</th><th>Gestão</th><th class="num">Leads</th><th class="num">Peso</th><th class="num">Custo comum</th><th class="num">Custo imputado</th><th class="num">Custo / lead</th></tr></thead><tbody id="directionRows"></tbody></table></div></section></article></section>
+
+</main></div></div>
+<script>
+const DATA = {"generatedAt":"Demonstração","years":[],"months":[],"managements":[],"stats":{"totalLeads":0,"totalRows":0,"ativas":0,"perdidas":0,"central":0,"leadsUsadasCustos":0,"totalCustos":0,"custoMedioLead":0,"campanhasUnicas":0,"zonasUnicas":0,"etapasUnicas":0,"duplicadas":0,"campanhasRepetidas":0,"herancas":0,"executivos":0,"arquivo":0,"parceiros":0},"leads":[],"allocations":[],"monthlyCosts":[],"costDetail":[],"costCenters":[],"imoveis":{"available":false,"file":"","items":[],"stats":{}},"top":{"meses":[],"estado":[],"etapas":[],"subOrigem":[],"campanhas":[],"equipas":[],"zonas":[],"responsaveis":[]}};
+const PARTNERS = {"items":[]};
+
+const fmtInt = v => Math.round(Number(v||0)).toLocaleString('pt-PT');
+const fmtMoney = v => Number(v||0).toLocaleString('pt-PT',{style:'currency',currency:'EUR'});
+const fmtPct = v => `${(Number(v||0)*100).toFixed(1).replace('.', ',')}%`;
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uniqueRefs = rows => new Set(rows.map(r => r.referencia).filter(Boolean)).size;
+const countBy = (rows, key, top=10) => {
+  const m = new Map();
+  rows.forEach(r => m.set(r[key] || 'Sem valor', (m.get(r[key] || 'Sem valor') || 0) + 1));
+  return [...m.entries()].map(([nome,total]) => ({nome,total})).sort((a,b)=>b.total-a.total).slice(0,top);
+};
+const barList = (rows, valueKey='total') => {
+  const max = Math.max(1, ...rows.map(r => Number(r[valueKey]||0)));
+  return rows.map(r => `<div class="bar-row"><div>${esc(r.nome)}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(3, Number(r[valueKey]||0)/max*100)}%"></div></div><div class="bar-value">${fmtInt(r[valueKey])}</div></div>`).join('') || '<p>Sem dados.</p>';
+};
+const kpi = (label, value, note='') => `<article class="kpi-card"><span>${label}</span><strong>${value}</strong>${note ? `<small>${note}</small>` : ''}</article>`;
+const optionHtml = (items, all='Todos') => `<option value="all">${all}</option>` + items.map(x => `<option value="${esc(x.value ?? x)}">${esc(x.label ?? x)}</option>`).join('');
+const PROPERTY_STORAGE_KEY = 'capital_imoveis_crm_v2';
+const DOC_DB_NAME = 'capital_imoveis_documentos';
+const DOC_STORE = 'ficheiros';
+const DOC_TYPES = [
+  ['CE', ['ce', 'certificado energetico'], 'CE.pdf'],
+  ['Licença de Utilização', ['licenca de utilizacao', 'licenca utilizacao', 'lu'], 'Licenca_Utilizacao.pdf'],
+  ['CPU', ['cpu', 'caderneta'], 'CPU.pdf'],
+  ['CRP', ['crp', 'certidao permanente', 'registo predial'], 'CRP.pdf'],
+  ['Ficha Técnica', ['ficha tecnica', 'ficha tecnica de habitacao', 'fth'], 'Ficha_Tecnica.pdf'],
+  ['Plantas', ['plantas', 'planta'], 'Plantas.pdf']
+];
+let propertyItems = loadPropertyItems();
+let editingPropertyRef = '';
+let currentFormDocs = [];
+const OPERATION_STAGES = ['Por tratar','Docs em falta','Em validação','Pronto para venda','Vendido/Fechado'];
+const DOC_STATE_OPTIONS = ['Em falta','Pedido','Recebido','Validado'];
+
+function formatBytes(bytes){
+  const n = Number(bytes || 0);
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n/1024).toFixed(1).replace('.', ',')} KB`;
+  return `${(n/1024/1024).toFixed(1).replace('.', ',')} MB`;
+}
+function openDocDb(){
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DOC_DB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(DOC_STORE, {keyPath:'id'});
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function putDocFile(record){
+  const db = await openDocDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(DOC_STORE, 'readwrite');
+    tx.objectStore(DOC_STORE).put(record);
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+  });
+}
+async function getDocFile(id){
+  const db = await openDocDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(DOC_STORE, 'readonly');
+    const req = tx.objectStore(DOC_STORE).get(id);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+    tx.oncomplete = () => db.close();
+  });
+}
+async function deleteDocFile(id){
+  const db = await openDocDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(DOC_STORE, 'readwrite');
+    tx.objectStore(DOC_STORE).delete(id);
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+  });
+}
+
+function normText(value){
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+}
+function analysePropertyDocs(row){
+  const text = String(row.documentacao || '');
+  const n = normText(text).replace(/[^a-z0-9]+/g,'');
+  const savedStates = row.docStates || {};
+  const attachedTypes = new Set((row.downloads || []).map(doc => doc.tipo).filter(Boolean));
+  const missing = new Set();
+  if (n.includes('emfalta')) {
+    DOC_TYPES.forEach(([label, aliases]) => {
+      if (aliases.some(a => n.includes(normText(a).replace(/[^a-z0-9]+/g,'')))) missing.add(label);
+    });
+  }
+  const complete = n === 'sim';
+  const docStates = {};
+  const checklist = DOC_TYPES.map(([label,, filename]) => ({
+    nome: label,
+    estado: savedStates[label] || (complete ? 'Validado' : attachedTypes.has(label) ? 'Recebido' : missing.has(label) ? 'Em falta' : 'Pedido'),
+    href: `Documentos%20Imoveis/${row.ref || 'SEM_REF'}/${filename}`
+  }));
+  checklist.forEach(doc => docStates[doc.nome] = doc.estado);
+  const falta = checklist.filter(doc => doc.estado === 'Em falta').map(doc => doc.nome);
+  const validos = checklist.filter(doc => doc.estado === 'Validado').length;
+  const recebidos = checklist.filter(doc => doc.estado === 'Recebido' || doc.estado === 'Validado').length;
+  const state = falta.length ? 'Em falta' : validos === DOC_TYPES.length ? 'Completa' : recebidos ? 'Em validação' : 'Por validar';
+  return {...row, docStates, documentacaoEstado: state, documentosFalta: falta, checklist, downloads: row.downloads || []};
+}
+function loadPropertyItems(){
+  try {
+    const saved = localStorage.getItem(PROPERTY_STORAGE_KEY);
+    if (saved) return JSON.parse(saved).map(analysePropertyDocs);
+  } catch(e) {}
+  return (DATA.imoveis?.items || []).map(analysePropertyDocs);
+}
+function persistPropertyItems(){
+  localStorage.setItem(PROPERTY_STORAGE_KEY, JSON.stringify(propertyItems));
+}
+function blobDataUrl(blob){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+}
+async function exportPropertyArchive(){
+  const button = document.getElementById('exportPropertyArchive');
+  const status = document.getElementById('propertyArchiveStatus');
+  button.disabled = true;
+  status.textContent = 'A preparar imóveis e documentos...';
+  try {
+    const items = JSON.parse(JSON.stringify(propertyItems));
+    const documents = [];
+    const ids = [...new Set(items.flatMap(row => (row.downloads || []).map(doc => doc.id)))];
+    for (const id of ids){
+      const record = await getDocFile(id);
+      if (!record || !(record.blob instanceof Blob)){
+        throw new Error('Falta um documento guardado. Não foi criado um arquivo incompleto.');
+      }
+      documents.push({id, nome:record.nome, mime:record.mime, size:record.blob.size,
+        tipo:record.tipo, dataUrl:await blobDataUrl(record.blob)});
+    }
+    const archive = {format:'capital-imobiliario-crm', version:1,
+      exportedAt:new Date().toISOString(), items, documents};
+    const blob = new Blob([JSON.stringify(archive)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `Capital_CRM_Completo_${new Date().toISOString().replace(/[:.]/g,'-')}.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = `Arquivo preparado: ${items.length} imóveis e ${documents.length} documentos.`;
+  } catch (error){
+    status.textContent = `Não foi possível exportar: ${error.message}`;
+  } finally {
+    button.disabled = false;
+  }
+}
+function propertyStats(items=propertyItems){
+  return {
+    total: items.length,
+    disponiveis: items.filter(r=>normText(r.estado)==='disponivel').length,
+    brevemente: items.filter(r=>normText(r.estado)==='brevemente').length,
+    prospecao: items.filter(r=>normText(r.estado).includes('prospec')).length,
+    vendidos: items.filter(r=>normText(r.estado)==='vendido').length,
+    docsEmFalta: items.filter(r=>r.documentacaoEstado==='Em falta').length,
+    docsCompletos: items.filter(r=>r.documentacaoEstado==='Completa').length,
+    comDownloads: items.filter(r=>r.downloads && r.downloads.length).length
+  };
+}
+
+const parentTab = {
+  herancas: 'indicadores-leads',
+  'processos-executivos': 'indicadores-leads',
+  campanhas: 'indicadores-leads',
+  'pipeline-etapas': 'indicadores-leads',
+  'zonas-geografia': 'indicadores-leads',
+  'processos-imoveis-arquivo': 'gestao-processual'
+};
+function activateTab(tab){
+  const main = parentTab[tab] || tab;
+  document.querySelectorAll('.tab-btn').forEach(x => x.classList.toggle('active', x.dataset.tab === main));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
+}
+document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
+document.addEventListener('click', event => {
+  const btn = event.target.closest('[data-subtab]');
+  if (!btn) return;
+  activateTab(btn.dataset.subtab);
+});
+document.addEventListener('click', event => {
+  const btn = event.target.closest('[data-edit-property]');
+  if (!btn) return;
+  editProperty(btn.dataset.editProperty);
+});
+document.addEventListener('click', event => {
+  const btn = event.target.closest('[data-download-doc]');
+  if (!btn) return;
+  downloadStoredDoc(btn.dataset.downloadDoc);
+});
+document.addEventListener('click', event => {
+  const btn = event.target.closest('[data-remove-form-doc]');
+  if (!btn) return;
+  removeFormDoc(btn.dataset.removeFormDoc);
+});
+
+function exportCsv(rows, filename){
+  if(!rows.length) return;
+  const keys = Object.keys(rows[0]);
+  const csv = [keys.join(';'), ...rows.map(row => keys.map(k => `"${String(row[k] ?? '').replace(/"/g,'""')}"`).join(';'))].join('\n');
+  const blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob); const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click(); setTimeout(()=>URL.revokeObjectURL(url), 1000);
+}
+function leadFilters(){
+  return {
+    ano: document.getElementById('filterAno').value, mes: document.getElementById('filterMes').value,
+    gestao: document.getElementById('filterGestao').value, loja: document.getElementById('filterLoja').value,
+    responsavel: document.getElementById('filterResponsavel').value,
+    estado: document.getElementById('filterEstado').value, etapa: document.getElementById('filterEtapa').value,
+    equipa: document.getElementById('filterEquipa').value, sub: document.getElementById('filterSubOrigem').value,
+    search: (document.getElementById('tableSearch')?.value || '').toLowerCase()
+  };
+}
+function filteredLeads(){
+  const f = leadFilters();
+  return DATA.leads.filter(r =>
+    (f.ano==='all'||String(r.ano)===f.ano) && (f.mes==='all'||String(r.mes)===f.mes) &&
+    (f.gestao==='all'||r.gestao===f.gestao) && (f.loja==='all'||r.loja===f.loja) &&
+    (f.responsavel==='all'||r.responsavel===f.responsavel) &&
+    (f.estado==='all'||r.estado===f.estado) && (f.etapa==='all'||r.etapa===f.etapa) &&
+    (f.equipa==='all'||r.equipa===f.equipa) && (f.sub==='all'||r.subOrigem===f.sub) &&
+    (!f.search || [r.referencia,r.gestao,r.loja,r.responsavel,r.campanhasTexto,r.zona,r.etapa,r.equipa].join(' ').toLowerCase().includes(f.search))
+  );
+}
+function fillLeadFilters(){
+  document.getElementById('filterAno').innerHTML = optionHtml(DATA.years);
+  document.getElementById('filterMes').innerHTML = optionHtml(DATA.months);
+  ['Gestao','Loja','Responsavel','Estado','Etapa','Equipa','SubOrigem'].forEach(name => {
+    const id = 'filter' + name;
+    const key = name === 'SubOrigem' ? 'subOrigem' : name === 'Gestao' ? 'gestao' : name === 'Responsavel' ? 'responsavel' : name.toLowerCase();
+    const vals = [...new Set(DATA.leads.map(r => r[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
+    document.getElementById(id).innerHTML = optionHtml(vals);
+  });
+}
+function renderLeads(){
+  const rows = filteredLeads();
+  document.getElementById('leadKpis').innerHTML =
+    kpi('Total de Registos', fmtInt(rows.length)) + kpi('Ativas', fmtInt(rows.filter(r=>r.estado==='Ativa').length)) +
+    kpi('Perdidas', fmtInt(rows.filter(r=>r.estado==='Perdida').length)) + kpi('Duplicadas', fmtInt(rows.filter(r=>r.duplicadaCampanha).length)) +
+    kpi('Campanhas Unicas', fmtInt(new Set(rows.flatMap(r=>r.campanhas)).size)) + kpi('Zonas Unicas', fmtInt(new Set(rows.map(r=>r.zona)).size));
+  document.getElementById('chartMeses').innerHTML = barList(countBy(rows,'mesNome',12));
+  document.getElementById('chartEstado').innerHTML = barList(countBy(rows,'estado',8));
+  document.getElementById('chartEtapa').innerHTML = barList(countBy(rows,'etapa',10));
+  document.getElementById('chartSubOrigem').innerHTML = barList(countBy(rows,'subOrigem',8));
+  document.getElementById('chartCampanhas').innerHTML = barList(countBy(rows,'campanhaPrincipal',10));
+  document.getElementById('chartEquipas').innerHTML = barList(countBy(rows,'equipa',10));
+  const page = rows.slice(0, 450);
+  document.getElementById('detailTableBody').innerHTML = page.map(r => `<tr><td>${r.link ? `<a class="detail-link" target="_blank" href="${esc(r.link)}">${esc(r.referencia)}</a>` : esc(r.referencia)}</td><td>${esc(r.periodo)}</td><td>${esc(r.gestao)}</td><td>${esc(r.loja)}</td><td>${esc(r.responsavel)}</td><td>${esc(r.estado)}</td><td>${esc(r.etapa)}</td><td>${esc(r.subOrigem)}</td><td>${esc(r.campanhasTexto)}</td><td>${esc(r.zona)}</td></tr>`).join('');
+  document.getElementById('tableCount').textContent = `${fmtInt(rows.length)} linhas no filtro`;
+  document.getElementById('activeFiltersLabel').textContent = `${fmtInt(rows.length)} registos filtrados`;
+  document.getElementById('exportLeadCsv').onclick = () => exportCsv(rows, 'capital_leads_filtrado.csv');
+  document.getElementById('exportLeadXls').onclick = () => exportCsv(rows, 'capital_leads_filtrado.xls');
+}
+function renderCronograma(){
+  const phases = ['LEADS', 'FECHO DE COMPRA', 'FINANCIAMENTO (INVESTIMENTO EXTERNO)', 'PREPARAÇÃO PARA DESOCUPAÇÃO / OBRA', 'VENDA'];
+  const teams = [
+    {name:'Direção', cells:[
+      ['Distribuição Estratégica de Leads','Definição de critérios de investimento','Enquadramento do ativo na estratégia'],
+      ['Validação de Viabilidade Financeira','Aprovação Formal de Proposta'],
+      ['Reunião Estratégica com Investidores','Validação de Condições Financeiras'],
+      ['Validação de Intervenção','Aprovação de Orçamento'],
+      ['Validação de Preço Final','Aprovação de Estratégia Comercial']
+    ]},
+    {name:'Jurídico', cells:[
+      ['Consulta CITIUS Levantamento de Processos Executivos Identificação de contingências legais'],
+      ['Elaboração e Validação de CPCV / DPA','Garantia de segurança contratual'],
+      ['Estruturação Contratual (CAEP)','Enquadramento Legal da Operação'],
+      ['Despejo (quando aplicável)','Regularizações Legais e Documentais'],
+      ['CPCV / DPA Validação de Escritura']
+    ]},
+    {name:'Marketing', cells:[
+      ['Captação de Leads Estratégias Digitais e Campanhas Online','Geração de tráfego qualificado'],
+      [],
+      ['Publicidade Institucional do Ativo','Preparação de Material de Apresentação'],
+      [],
+      ['Comunicação a Parceiros','Divulgação do Novo Ativo','Ativação de Campanhas']
+    ]},
+    {name:'Backoffice', cells:[
+      ['Monitorização de Portais e E-Leilões Registo e Classificação em CRM','Priorização por potencial estratégico'],
+      ['Acompanhamento Documental Organização e Arquivo Digital','Checklist pré-escritura'],
+      ['Dossier Técnico e Financeiro','Consolidação de Informação'],
+      ['Atualização Documental','Preparação de Ficha Técnica Comercial'],
+      ['Organização de Open-House','Coordenação Operacional']
+    ]},
+    {name:'Comercial', cells:[
+      ['Prospecção Ativa','Contacto e Qualificação Inicial','Avaliação preliminar de potencial'],
+      ['Estudo Comparativo de Mercado','Estruturação de Proposta','Negociação Estratégica','Fecho'],
+      ['Prospecção de Investidores','Reuniões de Captação','Apresentação de Rentabilidade'],
+      ['Acompanhamento de Obra','Monitorização de Prazos e Custos'],
+      ['Gestão de Visitas','Negociação Final Venda e Conclusão da Operação']
+    ]}
+  ];
+  const mini = document.getElementById('cronogramaStagesMini');
+  if (mini) mini.innerHTML = phases.map(p=>`<span class="mini-pill">${esc(p)}</span>`).join('');
+  const html = ['<div class="cronograma-corner">Equipas</div>', ...phases.map(p=>`<div class="cronograma-phase">${esc(p)}</div>`)];
+  teams.forEach(team => {
+    html.push(`<div class="cronograma-team">${esc(team.name)}</div>`);
+    team.cells.forEach(parts => {
+      if (!parts.length) {
+        html.push('<div class="cronograma-cell cronograma-cell--muted"><strong>-</strong><span>Sem informação</span></div>');
+        return;
+      }
+      html.push(`<div class="cronograma-cell"><strong>${esc(parts[0])}</strong>${parts.slice(1).map(p=>`<span>${esc(p)}</span>`).join('')}</div>`);
+    });
+  });
+  document.getElementById('cronogramaGrid').innerHTML = html.join('');
+}
+function renderSubset(prefix, rows){
+  document.getElementById(prefix+'Kpis').innerHTML = kpi('Registos', fmtInt(rows.length)) + kpi('Ativas', fmtInt(rows.filter(r=>r.estado==='Ativa').length)) + kpi('Perdidas', fmtInt(rows.filter(r=>r.estado==='Perdida').length)) + kpi('Campanhas', fmtInt(new Set(rows.flatMap(r=>r.campanhas)).size));
+}
+function statusClass(value){
+  const n = String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  if (['disponivel','vendido','completa','confirmado','disponivel'].some(x=>n.includes(x))) return 'ok';
+  if (['brevemente','prospec','por validar'].some(x=>n.includes(x))) return 'warn';
+  if (['falta','nao criado','nao'].some(x=>n.includes(x))) return 'bad';
+  return '';
+}
+function inferOperationalStage(row){
+  if (row.operacional && OPERATION_STAGES.includes(row.operacional)) return row.operacional;
+  const estado = normText(row.estado);
+  if (estado.includes('vendido') || estado.includes('fechado')) return 'Vendido/Fechado';
+  if (row.documentacaoEstado === 'Em falta') return 'Docs em falta';
+  if (row.documentacaoEstado === 'Completa' || estado.includes('disponivel')) return 'Pronto para venda';
+  if (estado.includes('brevemente') || estado.includes('prospec') || row.documentacaoEstado === 'Em validação') return 'Em validação';
+  return 'Por tratar';
+}
+function priorityClass(value){
+  const n = normText(value);
+  if (n.includes('urgent') || n.includes('alta')) return 'bad';
+  if (n.includes('normal')) return 'warn';
+  return '';
+}
+function propertyFilterValues(key){
+  return [...new Set(propertyItems.map(r => r[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
+}
+function fillPropertyFilters(){
+  const fill = (id, values, label='Todos') => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = optionHtml(values, label);
+  };
+  fill('propertyEstado', propertyFilterValues('estado'));
+  fill('propertyDocs', propertyFilterValues('documentacaoEstado'));
+  fill('propertyDistrito', propertyFilterValues('distrito'));
+  fill('propertyConcelho', propertyFilterValues('concelho'));
+  fill('propertyNatureza', propertyFilterValues('natureza'));
+  fill('propertySocio', propertyFilterValues('socio'));
+  fill('propertyFirma', propertyFilterValues('firma'));
+}
+function propertyFilters(){
+  return {
+    estado: document.getElementById('propertyEstado')?.value || 'all',
+    docs: document.getElementById('propertyDocs')?.value || 'all',
+    distrito: document.getElementById('propertyDistrito')?.value || 'all',
+    concelho: document.getElementById('propertyConcelho')?.value || 'all',
+    natureza: document.getElementById('propertyNatureza')?.value || 'all',
+    socio: document.getElementById('propertySocio')?.value || 'all',
+    firma: document.getElementById('propertyFirma')?.value || 'all',
+    search: (document.getElementById('propertySearch')?.value || '').toLowerCase()
+  };
+}
+function filteredProperties(){
+  const f = propertyFilters();
+  return propertyItems.filter(r =>
+    (f.estado === 'all' || r.estado === f.estado) &&
+    (f.docs === 'all' || r.documentacaoEstado === f.docs) &&
+    (f.distrito === 'all' || r.distrito === f.distrito) &&
+    (f.concelho === 'all' || r.concelho === f.concelho) &&
+    (f.natureza === 'all' || r.natureza === f.natureza) &&
+    (f.socio === 'all' || r.socio === f.socio) &&
+    (f.firma === 'all' || r.firma === f.firma) &&
+    (!f.search || [r.ref,r.morada,r.concelho,r.distrito,r.estado,r.operacional,r.prioridade,r.proximaAcao,r.notas,r.documentacao,r.documentacaoEstado,r.firma,r.socio,r.easy,r.opty,r.documentosFalta?.join(' ')].join(' ').toLowerCase().includes(f.search))
+  );
+}
+const crmFields = {
+  ref:'crmRef', operacional:'crmOperacional', prioridade:'crmPrioridade', estado:'crmEstado', imovelTabela:'crmImovel', natureza:'crmNatureza',
+  tipologia:'crmTipologia', fotos:'crmFotos', distrito:'crmDistrito', concelho:'crmConcelho',
+  firma:'crmFirma', socio:'crmSocio', easy:'crmEasy', opty:'crmOpty',
+  morada:'crmMorada', proximaAcao:'crmProximaAcao', notas:'crmNotas', documentacao:'crmDocumentacao'
+};
+const docDomKey = value => normText(value).replace(/[^a-z0-9]+/g,'');
+function renderDocChecklist(states={}){
+  const wrap = document.getElementById('crmDocChecklist');
+  if (!wrap) return;
+  wrap.innerHTML = DOC_TYPES.map(([label]) => {
+    const value = states[label] || 'Pedido';
+    return `<label class="doc-check-item"><span>${esc(label)}</span><select data-doc-key="${esc(docDomKey(label))}">${DOC_STATE_OPTIONS.map(x=>`<option value="${esc(x)}" ${x===value?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+  }).join('');
+}
+function clearPropertyForm(){
+  editingPropertyRef = '';
+  currentFormDocs = [];
+  Object.values(crmFields).forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  const op = document.getElementById('crmOperacional'); if (op) op.value = 'Por tratar';
+  const pr = document.getElementById('crmPrioridade'); if (pr) pr.value = 'Normal';
+  document.getElementById('propertyFormTitle').textContent = 'Novo imóvel';
+  document.getElementById('deleteProperty').style.display = 'none';
+  document.getElementById('propertySaveLabel').textContent = '';
+  renderDocChecklist();
+  renderFormDocs();
+}
+function showPropertyForm(){
+  activateTab('processos-imoveis-arquivo');
+  const editor = document.querySelector('.crm-editor');
+  editor.scrollIntoView({behavior:'instant', block:'start'});
+  document.getElementById('crmRef').focus({preventScroll:true});
+}
+function newProperty(){
+  clearPropertyForm();
+  showPropertyForm();
+}
+function editProperty(ref){
+  const row = propertyItems.find(r => r.ref === ref);
+  if (!row) return;
+  editingPropertyRef = ref;
+  currentFormDocs = [...(row.downloads || [])];
+  Object.entries(crmFields).forEach(([key,id]) => { const el = document.getElementById(id); if (el) el.value = row[key] || ''; });
+  const op = document.getElementById('crmOperacional'); if (op) op.value = inferOperationalStage(row);
+  const pr = document.getElementById('crmPrioridade'); if (pr) pr.value = row.prioridade || 'Normal';
+  document.getElementById('propertyFormTitle').textContent = `Editar ${ref}`;
+  document.getElementById('deleteProperty').style.display = 'inline-flex';
+  document.getElementById('propertySaveLabel').textContent = 'Ficha carregada para edição.';
+  renderDocChecklist(row.docStates || {});
+  renderFormDocs();
+  showPropertyForm();
+}
+function formProperty(){
+  const row = {};
+  Object.entries(crmFields).forEach(([key,id]) => row[key] = (document.getElementById(id)?.value || '').trim());
+  row.docStates = {};
+  DOC_TYPES.forEach(([label]) => {
+    const el = document.querySelector(`[data-doc-key="${docDomKey(label)}"]`);
+    row.docStates[label] = el?.value || 'Pedido';
+  });
+  row.ref = row.ref || `CI${Date.now().toString().slice(-5)}`;
+  row.morada = row.morada || 'Sem morada';
+  row.concelho = row.concelho || 'Sem concelho';
+  row.distrito = row.distrito || 'Sem distrito';
+  row.natureza = row.natureza || 'Sem natureza';
+  row.tipologia = row.tipologia || 'Sem tipologia';
+  row.fotos = row.fotos || 'Por validar';
+  row.documentacao = row.documentacao || 'Por validar';
+  row.estado = row.estado || 'Sem estado';
+  row.operacional = row.operacional || 'Por tratar';
+  row.prioridade = row.prioridade || 'Normal';
+  row.proximaAcao = row.proximaAcao || 'Sem próxima ação definida';
+  row.easy = row.easy || 'Sem referência';
+  row.opty = row.opty || 'Sem referência';
+  row.bloco = 'CRM';
+  row.firma = row.firma || 'Sem firma';
+  row.socio = row.socio || 'Sem sócio';
+  row.downloads = currentFormDocs;
+  return analysePropertyDocs(row);
+}
+function saveProperty(){
+  const row = formProperty();
+  const label = document.getElementById('propertySaveLabel');
+  const duplicate = propertyItems.some(r => normText(r.ref) === normText(row.ref) && r.ref !== editingPropertyRef);
+  if (duplicate){
+    label.textContent = 'Esta referência já existe. Escolhe outra referência ou edita o imóvel existente.';
+    document.getElementById('crmRef').focus();
+    return;
+  }
+  const nextItems = editingPropertyRef
+    ? propertyItems.map(r => r.ref === editingPropertyRef ? row : r)
+    : [row, ...propertyItems];
+  try {
+    localStorage.setItem(PROPERTY_STORAGE_KEY, JSON.stringify(nextItems));
+  } catch (error){
+    label.textContent = 'Não foi possível guardar neste navegador. A ficha continua preenchida; verifica o espaço e as definições de armazenamento.';
+    return;
+  }
+  propertyItems = nextItems;
+  fillPropertyFilters();
+  renderPropertyOverview();
+  renderProperties();
+  editProperty(row.ref);
+  document.getElementById('propertySaveLabel').textContent = 'Imóvel guardado no CRM.';
+}
+function deleteCurrentProperty(){
+  if (!editingPropertyRef) return;
+  const row = propertyItems.find(r => r.ref === editingPropertyRef);
+  (row?.downloads || []).forEach(doc => deleteDocFile(doc.id).catch(()=>{}));
+  propertyItems = propertyItems.filter(r => r.ref !== editingPropertyRef);
+  persistPropertyItems();
+  clearPropertyForm();
+  fillPropertyFilters();
+  renderPropertyOverview();
+  renderProperties();
+}
+function renderFormDocs(){
+  const list = document.getElementById('crmDocList');
+  if (!list) return;
+  list.innerHTML = currentFormDocs.length
+    ? currentFormDocs.map(doc => `<span class="attached-doc"><button type="button" data-download-doc="${esc(doc.id)}">Descarregar</button>${esc(doc.tipo || 'Documento')} · ${esc(doc.nome)} · ${formatBytes(doc.size)}<button type="button" data-remove-form-doc="${esc(doc.id)}">Remover</button></span>`).join('')
+    : '<span class="attached-doc">Sem documentos anexados.</span>';
+}
+async function addFormDocs(){
+  const input = document.getElementById('crmDocFiles');
+  const type = document.getElementById('crmDocType')?.value || 'Documento';
+  const files = [...(input?.files || [])];
+  if (!files.length) {
+    document.getElementById('crmDocLabel').textContent = 'Escolhe pelo menos um ficheiro.';
+    return;
+  }
+  for (const file of files) {
+    const id = `${Date.now()}_${Math.random().toString(16).slice(2)}`;
+    await putDocFile({id, blob:file, nome:file.name, mime:file.type, size:file.size, tipo:type});
+    currentFormDocs.push({id, nome:file.name, mime:file.type, size:file.size, tipo:type});
+  }
+  document.querySelectorAll(`[data-doc-key="${docDomKey(type)}"]`).forEach(el => { if (el.value === 'Em falta' || el.value === 'Pedido') el.value = 'Recebido'; });
+  if (input) input.value = '';
+  document.getElementById('crmDocLabel').textContent = `${fmtInt(files.length)} documento(s) adicionado(s). Carrega em Guardar imóvel.`;
+  renderFormDocs();
+}
+async function removeFormDoc(id){
+  currentFormDocs = currentFormDocs.filter(doc => doc.id !== id);
+  await deleteDocFile(id).catch(()=>{});
+  renderFormDocs();
+}
+async function downloadStoredDoc(id){
+  const record = await getDocFile(id);
+  if (!record) return;
+  const blob = record.blob instanceof Blob ? record.blob : new Blob([record.blob], {type: record.mime || 'application/octet-stream'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = record.nome || 'documento';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+}
+function docChips(row){
+  return (row.checklist || []).map(doc => {
+    const cls = doc.estado === 'Disponível' || doc.estado === 'Confirmado' ? 'ok' : doc.estado === 'Em falta' ? 'missing' : 'warn';
+    return `<span class="doc-chip ${cls}" title="${esc(doc.estado)}">${esc(doc.nome)}</span>`;
+  }).join('');
+}
+function downloadLinks(row){
+  if (row.downloads && row.downloads.length) {
+    return row.downloads.map(doc => `<button class="download-link" type="button" data-download-doc="${esc(doc.id)}">${esc(doc.tipo || 'Doc')}: ${esc(doc.nome)}</button>`).join('');
+  }
+  return `<span class="download-link disabled">Por colocar</span>`;
+}
+function propertyExportRows(rows){
+  return rows.map(r => ({
+    ref: r.ref,
+    morada: r.morada,
+    concelho: r.concelho,
+    distrito: r.distrito,
+    natureza: r.natureza,
+    tipologia: r.tipologia,
+    estado_operacional: inferOperationalStage(r),
+    estado: r.estado,
+    prioridade: r.prioridade || 'Normal',
+    proxima_acao: r.proximaAcao || '',
+    notas: r.notas || '',
+    fotos: r.fotos,
+    documentacao_estado: r.documentacaoEstado,
+    documentos_em_falta: (r.documentosFalta || []).join(', '),
+    documentos_anexados: (r.downloads || []).map(doc => `${doc.tipo || 'Documento'}: ${doc.nome}`).join(', '),
+    referencia_easy: r.easy,
+    referencia_opty: r.opty,
+    firma: r.firma,
+    socio: r.socio,
+    bloco: r.bloco
+  }));
+}
+function renderPropertyOverview(){
+  const items = propertyItems;
+  const stats = propertyStats(items);
+  const byStage = OPERATION_STAGES.map(stage => ({nome:stage,total:items.filter(r=>inferOperationalStage(r)===stage).length}));
+  document.getElementById('processOpsStrip').innerHTML =
+    `<article class="ops-card"><span>Imóveis em carteira</span><strong>${fmtInt(stats.total || items.length)}</strong><small>Total registado no CRM.</small></article>` +
+    `<article class="ops-card"><span>Docs em falta</span><strong>${fmtInt(stats.docsEmFalta || 0)}</strong><small>Prioridade para as gestoras.</small></article>` +
+    `<article class="ops-card"><span>Em validação</span><strong>${fmtInt(byStage.find(x=>x.nome==='Em validação')?.total || 0)}</strong><small>A aguardar confirmação.</small></article>` +
+    `<article class="ops-card"><span>Prontos para venda</span><strong>${fmtInt(byStage.find(x=>x.nome==='Pronto para venda')?.total || 0)}</strong><small>Com condições para avançar.</small></article>` +
+    `<article class="ops-card"><span>Com documentos</span><strong>${fmtInt(stats.comDownloads || 0)}</strong><small>Fichas com ficheiros anexados.</small></article>`;
+  document.getElementById('processOverviewEstados').innerHTML = barList(byStage);
+  document.getElementById('processOverviewDocs').innerHTML = barList(countBy(items, 'documentacaoEstado', 5));
+  document.getElementById('processOverviewSocios').innerHTML = barList(countBy(items, 'socio', 8));
+  const priority = [...items].sort((a,b) => (a.documentacaoEstado === 'Em falta' ? -1 : 1) - (b.documentacaoEstado === 'Em falta' ? -1 : 1)).slice(0, 8);
+  document.getElementById('processWorkList').innerHTML = priority.map(r=>`<div class="work-item"><div><strong>${esc(r.ref)} · ${esc(r.imovelTabela || r.natureza + ' ' + r.tipologia)}</strong><small>${esc(inferOperationalStage(r))} · ${esc(r.proximaAcao || 'Sem próxima ação definida')}</small></div><button class="row-action" data-edit-property="${esc(r.ref)}" data-subtab="processos-imoveis-arquivo">Abrir</button></div>`).join('') || '<div class="empty-note">Ainda não existem imóveis no CRM.</div>';
+}
+function renderPropertyKanban(rows){
+  const board = document.getElementById('propertyKanban');
+  if (!board) return;
+  board.innerHTML = OPERATION_STAGES.map(stage => {
+    const stageRows = rows.filter(r => inferOperationalStage(r) === stage);
+    const cards = stageRows.slice(0, 30).map(r => {
+      const missing = (r.documentosFalta || []).slice(0, 3).map(x=>`<span class="mini-tag bad">${esc(x)}</span>`).join('');
+      return `<button class="property-card" data-edit-property="${esc(r.ref)}"><strong>${esc(r.ref)} · ${esc(r.imovelTabela || r.natureza + ' ' + r.tipologia)}</strong><span>${esc(r.concelho)} · ${esc(r.socio)} · ${esc(r.firma)}</span><span>${esc(r.proximaAcao || 'Sem próxima ação definida')}</span><div class="card-tags"><span class="mini-tag ${priorityClass(r.prioridade)}">${esc(r.prioridade || 'Normal')}</span><span class="mini-tag ${statusClass(r.documentacaoEstado)}">${esc(r.documentacaoEstado)}</span>${missing}</div></button>`;
+    }).join('');
+    return `<section class="kanban-col"><div class="kanban-title">${esc(stage)}<span class="kanban-count">${fmtInt(stageRows.length)}</span></div>${cards || '<div class="empty-note">Sem imóveis.</div>'}</section>`;
+  }).join('');
+}
+function renderProperties(){
+  const rows = filteredProperties();
+  document.getElementById('propertyFilterLabel').textContent = `${fmtInt(rows.length)} imóveis no filtro`;
+  document.getElementById('propertyKpis').innerHTML =
+    kpi('Imóveis', fmtInt(rows.length)) +
+    kpi('Por tratar', fmtInt(rows.filter(r=>inferOperationalStage(r)==='Por tratar').length)) +
+    kpi('Docs em falta', fmtInt(rows.filter(r=>r.documentacaoEstado==='Em falta').length)) +
+    kpi('Prontos para venda', fmtInt(rows.filter(r=>inferOperationalStage(r)==='Pronto para venda').length)) +
+    kpi('Com downloads', fmtInt(rows.filter(r=>r.downloads && r.downloads.length).length));
+  renderPropertyKanban(rows);
+  document.getElementById('propertyRows').innerHTML = rows.map(r=>`<tr><td><button class="row-action" data-edit-property="${esc(r.ref)}">Editar</button></td><td><strong>${esc(r.ref)}</strong></td><td class="address-cell"><strong>${esc(r.imovelTabela || r.natureza + ' ' + r.tipologia)}</strong><br>${esc(r.morada)}</td><td>${esc(r.concelho)}<br><small>${esc(r.distrito)}</small></td><td><span class="status-pill ${statusClass(inferOperationalStage(r))}">${esc(inferOperationalStage(r))}</span></td><td><span class="status-pill ${priorityClass(r.prioridade)}">${esc(r.prioridade || 'Normal')}</span></td><td><div class="doc-stack">${docChips(r)}</div></td><td><div class="download-list">${downloadLinks(r)}</div></td><td>${esc(r.easy)}</td><td>${esc(r.opty)}</td><td>${esc(r.firma)}</td><td>${esc(r.socio)}</td></tr>`).join('') || '<tr><td colspan="12">Sem imóveis no filtro.</td></tr>';
+  document.getElementById('propertyTableCount').textContent = `${fmtInt(rows.length)} imóveis apresentados`;
+  document.getElementById('exportProperties').onclick = () => exportCsv(propertyExportRows(rows), 'processos_imoveis_ci.xls');
+}
+function renderSimpleSections(){
+  const her = DATA.leads.filter(r=>r.herancas); renderSubset('herancas', her);
+  document.getElementById('herancasEtapas').innerHTML = barList(countBy(her,'etapa',8));
+  document.getElementById('herancasResp').innerHTML = barList(countBy(her,'responsavel',8));
+  document.getElementById('herancasRows').innerHTML = her.slice(0,250).map(r=>`<tr><td>${esc(r.referencia)}</td><td>${esc(r.mesNome)}</td><td>${esc(r.estado)}</td><td>${esc(r.etapa)}</td><td>${esc(r.responsavel)}</td><td>${esc(r.campanhasTexto)}</td></tr>`).join('');
+  const ex = DATA.leads.filter(r=>r.executivos); renderSubset('exec', ex);
+  document.getElementById('execSub').innerHTML = barList(countBy(ex,'subOrigem',8)); document.getElementById('execEtapas').innerHTML = barList(countBy(ex,'etapa',8));
+  const dup = DATA.leads.filter(r=>r.duplicadaCampanha); document.getElementById('dupKpis').innerHTML = kpi('Leads com repeticao', fmtInt(dup.length)) + kpi('% repeticao', fmtPct(dup.length/Math.max(DATA.leads.length,1))) + kpi('Leads novos', fmtInt(DATA.leads.length-dup.length)) + kpi('Campanhas Unicas', fmtInt(DATA.stats.campanhasUnicas));
+  document.getElementById('dupRows').innerHTML = dup.slice(0,300).map(r=>`<tr><td>${esc(r.referencia)}</td><td>${esc(r.estado)}</td><td>${esc(r.equipa)}</td><td>${esc(r.campanhasTexto)}</td></tr>`).join('');
+  document.getElementById('campaignKpis').innerHTML = kpi('Leads repetidas', fmtInt(dup.length)) + kpi('% duplicacao', fmtPct(dup.length/Math.max(DATA.leads.length,1))) + kpi('Leads novos', fmtInt(DATA.leads.length-dup.length)) + kpi('Campanhas Unicas', fmtInt(DATA.stats.campanhasUnicas));
+  document.getElementById('campaignTop').innerHTML = barList(countBy(DATA.leads,'campanhaPrincipal',12)); document.getElementById('campaignRepeat').innerHTML = barList(countBy(dup,'campanhaPrincipal',10));
+  document.getElementById('campaignRows').innerHTML = dup.slice(0,300).map(r=>`<tr><td>${esc(r.referencia)}</td><td>${esc(r.campanhasTexto)}</td><td>${esc(r.estado)}</td><td>${esc(r.zona)}</td></tr>`).join('');
+  document.getElementById('pipelineKpis').innerHTML = kpi('Etapas unicas', fmtInt(DATA.stats.etapasUnicas)) + kpi('Ativas', fmtInt(DATA.stats.ativas)) + kpi('Perdidas', fmtInt(DATA.stats.perdidas)) + kpi('Total', fmtInt(DATA.stats.totalLeads));
+  document.getElementById('pipelineBars').innerHTML = barList(countBy(DATA.leads,'etapa',16));
+  document.getElementById('geoKpis').innerHTML = kpi('Zonas unicas', fmtInt(DATA.stats.zonasUnicas)) + kpi('Distritos com dados', fmtInt(new Set(DATA.leads.map(r=>r.distrito).filter(Boolean)).size)) + kpi('Concelhos com dados', fmtInt(new Set(DATA.leads.map(r=>r.concelho).filter(Boolean)).size)) + kpi('Imoveis com zona', fmtInt(DATA.leads.filter(r=>r.distrito||r.concelho).length));
+  document.getElementById('geoZones').innerHTML = barList(countBy(DATA.leads.filter(r=>r.zona !== 'Sem zona'),'zona',12)); document.getElementById('geoNature').innerHTML = barList(countBy(DATA.leads.filter(r=>r.natureza !== 'Sem natureza'),'natureza',10));
+  renderPropertyOverview();
+  renderProperties();
+  document.getElementById('countParceiros').textContent = fmtInt(DATA.stats.parceiros);
+}
+function costFilters(){ return {year:document.getElementById('costYear').value, month:document.getElementById('costMonth').value, mgmt:document.getElementById('costMgmt').value, search:(document.getElementById('costSearch').value||'').toLowerCase()}; }
+function renderCosts(){
+  const f = costFilters();
+  const alloc = DATA.allocations.filter(r => (f.year==='all'||String(r.ano)===f.year) && (f.month==='all'||String(r.mes)===f.month) && (f.mgmt==='all'||r.gestao===f.mgmt));
+  const leads = DATA.leads.filter(r => (f.year==='all'||String(r.ano)===f.year) && (f.month==='all'||String(r.mes)===f.month) && (f.mgmt==='all'||r.gestao===f.mgmt));
+  const detail = DATA.costDetail.filter(r => (f.year==='all'||String(r.ano)===f.year) && (f.month==='all'||String(r.mes)===f.month) && (!f.search || [r.fornecedor,r.centro,r.gestao,r.observacoes].join(' ').toLowerCase().includes(f.search)));
+  const leadUsed = alloc.reduce((s,r)=>s+Number(r.leads||0),0); const allocated = alloc.reduce((s,r)=>s+Number(r.custoImputado||0),0);
+  const central = uniqueRefs(leads.filter(r=>r.central)); const total = uniqueRefs(leads);
+  document.getElementById('costExportLabel').textContent = `${fmtInt(alloc.length)} linhas de custos | ${fmtInt(detail.length)} movimentos`;
+  document.getElementById('costKpis').innerHTML = kpi('Custos imputados', fmtMoney(allocated)) + kpi('Leads usadas', fmtInt(leadUsed), 'Central excluida') + kpi('Custo / lead', fmtMoney(allocated/Math.max(leadUsed,1))) + kpi('Total das Leads', fmtInt(total), `${fmtInt(central)} Central so para volume`);
+  const m = new Map(); alloc.forEach(r=>{const o=m.get(r.gestao)||{gestao:r.gestao,leads:0,cost:0}; o.leads+=r.leads; o.cost+=r.custoImputado; m.set(r.gestao,o);});
+  const grouped=[...m.values()].sort((a,b)=>b.cost-a.cost); const totalLeads=Math.max(1,grouped.reduce((s,r)=>s+r.leads,0));
+  document.getElementById('costChiefRows').innerHTML = grouped.map(r=>`<tr><td>${esc(r.gestao)}</td><td class="num">${fmtInt(r.leads)}</td><td class="num">${fmtPct(r.leads/totalLeads)}</td><td class="num">${fmtMoney(r.cost)}</td><td class="num">${fmtMoney(r.cost/Math.max(r.leads,1))}</td></tr>`).join('');
+  document.getElementById('costAllocationRows').innerHTML = alloc.map(r=>`<tr><td>${r.ano}</td><td>${esc(r.mesNome)}</td><td>${esc(r.gestao)}</td><td class="num">${fmtInt(r.leads)}</td><td class="num">${fmtInt(r.totalLeadsMes)}</td><td class="num">${fmtPct(r.percentagem)}</td><td class="num">${fmtMoney(r.custoComum)}</td><td class="num">${fmtMoney(r.custoImputado)}</td></tr>`).join('');
+  document.getElementById('costCenters').innerHTML = barList(DATA.costCenters.map(r=>({nome:r.centro,total:r.valor})), 'total').replaceAll(/>([0-9.]+)</g, m=>m);
+  document.getElementById('costMonthlyBars').innerHTML = barList(DATA.monthlyCosts.map(r=>({nome:`${r.mesNome} ${r.ano}`,total:r.custos})), 'total');
+  const exportAlloc = () => exportCsv(alloc, 'custos_imputados_capital.csv');
+  const exportLeads = () => exportCsv(leads, 'leads_custos_capital.csv');
+  const exportDetail = () => exportCsv(detail, 'detalhe_custos_capital.csv');
+  ['exportCostAlloc','exportCostAllocTop'].forEach(id => document.getElementById(id).onclick = exportAlloc);
+  ['exportCostLeads','exportCostLeadsTop'].forEach(id => document.getElementById(id).onclick = exportLeads);
+  ['exportCostDetail','exportCostDetailTop'].forEach(id => document.getElementById(id).onclick = exportDetail);
+}
+let currentDirection = 'Agência';
+function groupedSum(rows, keyFn, valueFn, top=12){
+  const m = new Map();
+  rows.forEach(r => {
+    const key = keyFn(r) || 'Sem valor';
+    m.set(key, (m.get(key) || 0) + Number(valueFn(r) || 0));
+  });
+  return [...m.entries()].map(([nome,total]) => ({nome,total})).sort((a,b)=>b.total-a.total).slice(0,top);
+}
+function directionCostCenters(name){
+  if (name === 'Agência') return DATA.costCenters.map(r => ({nome:r.centro,total:r.valor}));
+  const ratioByPeriod = new Map(DATA.allocations.filter(r=>r.gestao===name).map(r=>[`${r.ano}-${r.mes}`, Number(r.percentagem||0)]));
+  const rows = DATA.costDetail.map(r => ({...r, valorImputado: Number(r.valor||0) * (ratioByPeriod.get(`${r.ano}-${r.mes}`) || 0)})).filter(r=>r.valorImputado);
+  return groupedSum(rows, r=>r.centro, r=>r.valorImputado, 12);
+}
+function directionFilters(){
+  return {
+    gestao: document.getElementById('directionGestao')?.value || 'all',
+    loja: document.getElementById('directionLoja')?.value || 'all',
+    responsavel: document.getElementById('directionResponsavel')?.value || 'all',
+    search: (document.getElementById('directionSearch')?.value || '').toLowerCase()
+  };
+}
+function directionLeadRows(name){
+  const f = directionFilters();
+  return DATA.leads.filter(r =>
+    (name === 'Agência' || r.gestao === name) &&
+    (f.gestao === 'all' || r.gestao === f.gestao) &&
+    (f.loja === 'all' || r.loja === f.loja) &&
+    (f.responsavel === 'all' || r.responsavel === f.responsavel) &&
+    (!f.search || [r.referencia,r.gestao,r.loja,r.responsavel,r.campanhasTexto,r.zona,r.etapa,r.equipa].join(' ').toLowerCase().includes(f.search))
+  );
+}
+function fillDirectionFilters(name){
+  const base = DATA.leads.filter(r => name === 'Agência' || r.gestao === name);
+  const fill = (id, values, label='Todos') => {
+    const el = document.getElementById(id);
+    const current = el.value || 'all';
+    el.innerHTML = optionHtml(values, label);
+    el.value = [...el.options].some(o=>o.value===current) ? current : 'all';
+  };
+  fill('directionGestao', [...new Set(base.map(r=>r.gestao).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt')));
+  fill('directionLoja', [...new Set(base.map(r=>r.loja).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt')));
+  fill('directionResponsavel', [...new Set(base.map(r=>r.responsavel).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt')));
+}
+function renderDirection(name=currentDirection){
+  currentDirection = name;
+  const names = ['Agência', 'Carlos Mendes', 'Joana Marques', 'Nuno Marques', 'Bruno Rodrigues'];
+  const tabs = document.getElementById('directionTabs');
+  tabs.innerHTML = names.map(x=>`<button class="inline-tab ${x===name?'active':''}" type="button" data-direction="${esc(x)}">${esc(x)}</button>`).join('');
+  tabs.querySelectorAll('.inline-tab').forEach(btn => btn.onclick = () => renderDirection(btn.dataset.direction));
+  fillDirectionFilters(name);
+  const f = directionFilters();
+  const baseAlloc = name === 'Agência' ? DATA.allocations : DATA.allocations.filter(r=>r.gestao===name);
+  const alloc = baseAlloc.filter(r => f.gestao === 'all' || r.gestao === f.gestao);
+  const directionLeads = directionLeadRows(name);
+  const leads = name === 'Agência' ? DATA.stats.totalLeads : uniqueRefs(directionLeads);
+  const leadsUsed = alloc.reduce((s,r)=>s+Number(r.leads||0),0);
+  const cost = name === 'Agência' ? Number(DATA.stats.totalCustos||0) : alloc.reduce((s,r)=>s+Number(r.custoImputado||0),0);
+  const periods = new Set(alloc.map(r=>`${r.ano}-${r.mes}`)).size;
+  document.getElementById('directionFilterLabel').textContent = `${fmtInt(directionLeads.length)} leads no filtro`;
+  document.getElementById('directionKpis').innerHTML =
+    kpi('Seleção', esc(name)) +
+    kpi('Custos', fmtMoney(cost)) +
+    kpi('Total de Leads', fmtInt(leads), name === 'Agência' ? `${fmtInt(leadsUsed)} usadas na distribuição` : 'Da seleção atual') +
+    kpi('Custo / lead', fmtMoney(cost/Math.max(leadsUsed,1)), `${fmtInt(periods)} períodos`);
+  document.getElementById('directionCenters').innerHTML = barList(directionCostCenters(name), 'total');
+  const monthly = groupedSum(alloc, r=>`${r.mesNome} ${r.ano}`, r=>r.custoImputado, 12);
+  document.getElementById('directionMonthly').innerHTML = barList(monthly, 'total');
+  document.getElementById('directionTableTitle').textContent = name === 'Agência' ? 'Agência - Custos' : `${name} - Custos imputados`;
+  document.getElementById('directionTableSubtitle').textContent = name === 'Agência' ? 'Total global distribuído pelos gestores.' : 'Resumo mensal calculado pelo peso das leads atribuídas.';
+  document.getElementById('directionRows').innerHTML = alloc.map(r=>`<tr><td>${r.ano}</td><td>${esc(r.mesNome)}</td><td>${esc(r.gestao)}</td><td class="num">${fmtInt(r.leads)}</td><td class="num">${fmtPct(r.percentagem)}</td><td class="num">${fmtMoney(r.custoComum)}</td><td class="num">${fmtMoney(r.custoImputado)}</td><td class="num">${fmtMoney(r.custoLead)}</td></tr>`).join('');
+  document.getElementById('exportDirectionCosts').onclick = () => exportCsv(alloc, `custos_direcao_${name.replaceAll(' ', '_').toLowerCase()}.csv`);
+  document.getElementById('exportDirectionLeads').onclick = () => exportCsv(directionLeads, `leads_direcao_${name.replaceAll(' ', '_').toLowerCase()}.csv`);
+}
+function setup(){
+  fillLeadFilters(); renderCronograma(); renderLeads(); renderSimpleSections();
+  document.getElementById('costYear').innerHTML = optionHtml(DATA.years); document.getElementById('costMonth').innerHTML = optionHtml(DATA.months); document.getElementById('costMgmt').innerHTML = optionHtml(DATA.managements, 'Todas');
+  ['filterAno','filterMes','filterGestao','filterLoja','filterResponsavel','filterEstado','filterEtapa','filterEquipa','filterSubOrigem','tableSearch'].forEach(id=>document.getElementById(id)?.addEventListener('input', renderLeads));
+  document.getElementById('btnReset').onclick = () => {['filterAno','filterMes','filterGestao','filterLoja','filterResponsavel','filterEstado','filterEtapa','filterEquipa','filterSubOrigem'].forEach(id=>document.getElementById(id).value='all'); document.getElementById('tableSearch').value=''; renderLeads();};
+  ['costYear','costMonth','costMgmt','costSearch'].forEach(id=>document.getElementById(id).addEventListener('input', renderCosts));
+  document.getElementById('costReset').onclick = () => {['costYear','costMonth','costMgmt'].forEach(id=>document.getElementById(id).value='all'); document.getElementById('costSearch').value=''; renderCosts();};
+  renderCosts();
+  renderDirection();
+  ['directionGestao','directionLoja','directionResponsavel','directionSearch'].forEach(id=>document.getElementById(id)?.addEventListener('input', () => renderDirection(currentDirection)));
+  document.getElementById('directionReset').onclick = () => {['directionGestao','directionLoja','directionResponsavel'].forEach(id=>document.getElementById(id).value='all'); document.getElementById('directionSearch').value=''; renderDirection(currentDirection);};
+  fillPropertyFilters();
+  ['propertyEstado','propertyDocs','propertyDistrito','propertyConcelho','propertyNatureza','propertySocio','propertyFirma','propertySearch'].forEach(id=>document.getElementById(id)?.addEventListener('input', renderProperties));
+  document.getElementById('propertyReset').onclick = () => {['propertyEstado','propertyDocs','propertyDistrito','propertyConcelho','propertyNatureza','propertySocio','propertyFirma'].forEach(id=>document.getElementById(id).value='all'); document.getElementById('propertySearch').value=''; renderProperties();};
+  document.getElementById('newProperty').onclick = newProperty;
+  const archiveButton = document.createElement('button');
+  archiveButton.id = 'exportPropertyArchive';
+  archiveButton.type = 'button';
+  archiveButton.className = 'action-btn small';
+  archiveButton.textContent = 'Exportar arquivo completo';
+  archiveButton.onclick = exportPropertyArchive;
+  document.getElementById('exportProperties').after(archiveButton);
+  const archiveStatus = document.createElement('p');
+  archiveStatus.id = 'propertyArchiveStatus';
+  archiveStatus.setAttribute('role', 'status');
+  document.querySelector('#tab-processos-imoveis-arquivo .filters-card').append(archiveStatus);
+  const newOverviewButton = document.createElement('button');
+  newOverviewButton.type = 'button';
+  newOverviewButton.className = 'action-btn small';
+  newOverviewButton.textContent = '+ Novo imóvel';
+  newOverviewButton.onclick = newProperty;
+  document.querySelector('#tab-gestao-processual .card-heading').append(newOverviewButton);
+  const editorStyle = document.createElement('style');
+  editorStyle.textContent = '.crm-editor{scroll-margin-top:24px}.crm-editor .filters-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-editor .doc-check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:700px){.crm-editor .filters-grid,.crm-editor .doc-check-grid{grid-template-columns:minmax(0,1fr)}}';
+  document.head.append(editorStyle);
+  document.getElementById('saveProperty').onclick = saveProperty;
+  document.getElementById('deleteProperty').onclick = deleteCurrentProperty;
+  document.getElementById('crmDocType').innerHTML = DOC_TYPES.map(([label]) => `<option value="${esc(label)}">${esc(label)}</option>`).join('') + '<option value="Outro">Outro</option>';
+  document.getElementById('addCrmDocs').onclick = addFormDocs;
+  clearPropertyForm();
+}
+
+function setupPartnerProcedures(){
+  const field=document.getElementById('procedureSearch');
+  const theme=document.getElementById('procedureTheme');
+  const cards=[...document.querySelectorAll('#procedureList [data-procedure]')];
+  const filter=()=>{
+    const q=normText(field.value).trim();
+    field.disabled=!theme.value;
+    let n=0;
+    cards.forEach(card=>{const yes=(theme.value!==''&&card.dataset.theme===theme.value)&&normText(card.textContent).includes(q);card.hidden=!yes;if(yes)n++;});
+    document.getElementById('procedureCount').textContent=!theme.value ? 'Escolha um tema para consultar os procedimentos.' : n === 0 ? 'Nenhum procedimento corresponde à pesquisa.' : n+' de '+cards.filter(card=>card.dataset.theme===theme.value).length+' procedimentos';
+  };
+
+  const key = 'capital_procedure_text_v1';
+  const notice = document.createElement('p');
+  notice.className = 'procedure-note';
+  notice.setAttribute('role','status');
+  notice.textContent = 'As edições ficam guardadas neste navegador.';
+  document.getElementById('procedureList').before(notice);
+
+  const dialog = document.createElement('dialog');
+  dialog.style.cssText = 'width:min(720px,92vw);max-height:85vh;border:1px solid #ccc;border-radius:12px;padding:20px';
+  const form = document.createElement('form');
+  form.innerHTML = '<h3>Editar procedimento</h3><div></div><p role="status"></p><button class="action-btn accent" type="submit">Guardar alterações</button> <button class="action-btn small" type="button">Cancelar</button>';
+  dialog.append(form);
+  document.body.append(dialog);
+  const fields = form.querySelector('div');
+  const feedback = form.querySelector('p');
+  form.querySelector('[type=button]').onclick = () => dialog.close();
+  function readEdits(){
+    const saved = JSON.parse(localStorage.getItem(key) || '{}');
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) throw Error('Formato inválido');
+    return saved;
+  }
+
+  cards.forEach(card => {
+    const id = card.querySelector('.section-tag').textContent.trim().split(/\s/)[0];
+    const blocks = [...card.querySelectorAll('h3,h4,p,li,th,td,b,span')]
+      .filter(el => !el.closest('.section-tag') && el.textContent.trim());
+    const original = blocks.map(el => el.textContent);
+    try {
+      const changes = readEdits()[id];
+      blocks.forEach((el,i) => {
+        if (changes?.[i]?.original === original[i] && typeof changes[i].text === 'string') {
+          el.textContent = changes[i].text;
+        }
+      });
+    } catch {
+      notice.textContent = 'Não foi possível carregar as edições locais.';
+    }
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'action-btn small';
+    button.textContent = 'Editar procedimento';
+    card.append(button);
+    button.onclick = () => {
+      fields.replaceChildren();
+      feedback.textContent = '';
+      const inputs = blocks.map((el,i) => {
+        const label = document.createElement('label');
+        label.className = 'wide-field';
+        label.textContent = el.tagName === 'H3' ? 'Título' : 'Campo ' + (i + 1);
+        const input = document.createElement('textarea');
+        input.rows = el.textContent.length > 100 ? 3 : 1;
+        input.value = el.textContent;
+        input.required = el.tagName === 'H3';
+        label.append(input);
+        fields.append(label);
+        return input;
+      });
+      form.onsubmit = event => {
+        event.preventDefault();
+        const values = inputs.map(input => input.value.trim());
+        if (!values[0]) {
+          feedback.textContent = 'Preencha o título.';
+          return;
+        }
+        try {
+          const saved = readEdits();
+          saved[id] = Object.fromEntries(values.flatMap((value,i) =>
+            value === original[i].trim() ? [] : [[i,{original:original[i],text:value}]]
+          ));
+          localStorage.setItem(key,JSON.stringify(saved));
+        } catch {
+          feedback.textContent = 'Não foi possível guardar. As alterações continuam no editor.';
+          return;
+        }
+        blocks.forEach((el,i) => {
+          if (el.textContent.trim() !== values[i]) el.textContent = values[i];
+        });
+        dialog.close();
+        notice.textContent = 'Alterações guardadas neste navegador.';
+        filter();
+      };
+      dialog.showModal();
+    };
+  });
+
+  field.addEventListener('input',filter);
+  theme.addEventListener('change',()=>{field.value='';filter();});
+  document.getElementById('procedureReset').addEventListener('click',()=>{field.value='';theme.value='';filter();theme.focus();});
+  filter();
+}
+
+setup();
+
+function setupPartnerRoster(){
+ const rows=PARTNERS.items||[], by=id=>document.getElementById(id);
+ const q=by('partnerQuery'),state=by('partnerStatus'),finance=by('partnerFinance');
+ for(const [el,key] of [[state,'estado'],[finance,'finance']]){
+  [...new Set(rows.map(r=>r[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt')).forEach(v=>{const opt=document.createElement('option');opt.value=v;opt.textContent=v;el.append(opt);});
+ }
+ by('partnerCount').textContent=fmtInt(rows.length);
+ by('partnerActive').textContent=fmtInt(rows.filter(r=>normText(r.estado)==='ativo').length);
+ by('partnerCredit').textContent=fmtInt(rows.filter(r=>normText(r.finance)==='sim').length);
+ by('partnerSource').textContent=PARTNERS.origem?'Fonte: '+PARTNERS.origem+' | ficheiro de '+PARTNERS.data_ficheiro:'Sem base de parceiros importada.';
+ const render=()=>{const search=normText(q.value).trim();const filtered=rows.filter(r=>(!state.value||r.estado===state.value)&&(!finance.value||r.finance===finance.value)&&normText([r.empresa,r.marca,r.ami,r.concelho,r.distrito].join(' ')).includes(search));by('partnerRows').innerHTML=filtered.map(r=>'<tr>'+[r.empresa,r.marca,r.ami,r.concelho,r.distrito,r.estado,r.finance,r.data].map(x=>'<td>'+esc(x||'—')+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="8">Sem registos.</td></tr>';by('partnerCountFiltered').textContent=fmtInt(filtered.length)+' de '+fmtInt(rows.length)+' parceiros';};
+ q.addEventListener('input',render);state.addEventListener('change',render);finance.addEventListener('change',render);render();
+}
+
+setupPartnerProcedures();
+setupPartnerRoster();
+
+(function(){
+'use strict';
+const host=document.getElementById('ciOpsHost');
+if(!host)return;
+const roster=document.getElementById('ciRosterPanel');
+const key='capital_parceiros_operacional_v1';
+const types={
+ openhouse:{title:'Open Houses',desc:'Eventos, presenças e follow-up',icon:'▣',statuses:['Agendada','Realizada','Cancelada'],label:'Open House'},
+ presence:{title:'Presenças',desc:'Parceiros presentes ou ausentes',icon:'✓',statuses:['Convidado','Confirmado','Presente','Faltou','Cancelado'],label:'Participação'},
+ mediacao:{title:'Protocolos de Mediação',desc:'Prospeção, negociação e assinatura',icon:'◇',statuses:['Identificado','Contactado','Reunião','Aguarda documentação','Enviado','Assinado','Ativado','Perdido'],label:'Protocolo de mediação'},
+ credito:{title:'Protocolos de Crédito',desc:'Parcerias EasyGest Finance',icon:'€',statuses:['Identificado','Contactado','Reunião','Aguarda documentação','Enviado','Assinado','Ativado','Perdido'],label:'Protocolo de crédito'},
+ parceiros:{title:'Gestão de Parceiros',desc:'Segmentação, atividade e reativação',icon:'♟',statuses:['Por contactar','Contactado','Reunião','Ativo','Inativo','Sem interesse'],label:'Acompanhamento de parceiro'},
+ negocios:{title:'Negócios em Curso',desc:'Visitas, propostas, CPCV e escrituras',icon:'⌂',statuses:['Interesse','Visita agendada','Visita realizada','Proposta','Aceite','CPCV','Escritura','Perdido'],label:'Negócio'},
+ oportunidades:{title:'Oportunidades',desc:'Venda cruzada e potencial comercial',icon:'◎',statuses:['Identificada','Qualificada','Encaminhada','Em acompanhamento','Convertida','Perdida'],label:'Oportunidade'},
+ agenda:{title:'Agenda Comercial',desc:'Próximas ações e prazos',icon:'◷',statuses:['Pendente','Em curso','Concluída','Cancelada'],label:'Tarefa'},
+ produtividade:{title:'Produtividade',desc:'Objetivos, atividade e resultados',icon:'▥'}
+};
+const nav=['openhouse','mediacao','credito','parceiros','negocios','produtividade','agenda','oportunidades'];
+const terminal=new Set(['Ativado','Escritura','Perdido','Perdida','Convertida','Concluída','Cancelada','Cancelado','Sem interesse']);
+const h=x=>esc(String(x??''));
+const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+let records=[],storageOk=true,notice='',current='home',editing='',filter='',owner='',period='all';
+try{const v=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(v))throw Error('Formato inválido');records=v;}catch(e){storageOk=false;notice='Não foi possível ler o armazenamento local. Não serão gravados novos dados até resolver o erro.';}
+function persist(next){if(!storageOk){notice='Gravação indisponível. Exporte os dados e confirme o armazenamento.';return false;}try{localStorage.setItem(key,JSON.stringify(next));records=next;return true;}catch(e){notice='Não foi possível gravar. Os dados anteriores foram preservados.';return false;}}
+function days(date,n,business=false){let d=new Date(date+'T12:00:00');if(isNaN(d))return '';while(n>0){d.setDate(d.getDate()+1);if(!business||![0,6].includes(d.getDay()))n--;}return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
+function owners(){return [...new Set([...records.map(r=>r.owner)].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));}
+function active(r){return !terminal.has(r.status);}
+function scoped(){return records.filter(r=>!owner||r.owner===owner);}
+function dueRows(){return scoped().filter(r=>r.due&&active(r)&&r.type!=='openhouse').sort((a,b)=>a.due.localeCompare(b.due));}
+function fmtDate(d){return d&&/^\d{4}-\d{2}-\d{2}$/.test(d)?d.split('-').reverse().join('/'):'—';}
+function statusClass(r){return terminal.has(r.status)?'ok':r.due&&r.due<today()?'bad':'warn';}
+function recordRows(rows){return rows.length?rows.map(r=>'<tr><td><button class="row-action" data-ci-edit="'+h(r.id)+'">Abrir</button></td><td><strong>'+h(r.title)+'</strong><br><small>'+h(types[r.type]?.label||r.type)+'</small></td><td>'+h(r.partner||'—')+'<br><small>'+h(r.ref||'')+'</small></td><td>'+h(r.owner)+'</td><td><span class="status-pill '+statusClass(r)+'">'+h(r.status)+'</span></td><td>'+fmtDate(r.date)+'</td><td>'+h(r.next||'—')+'<br><small>'+fmtDate(r.due)+'</small></td></tr>').join(''):'<tr><td colspan="7">Sem registos. Utilize o botão Novo para começar.</td></tr>';}
+function table(rows){return '<div class="table-wrap ci-table"><table><thead><tr><th>Ação</th><th>Registo</th><th>Parceiro / Imóvel</th><th>Gestora</th><th>Estado</th><th>Data</th><th>Próxima ação / prazo</th></tr></thead><tbody>'+recordRows(rows)+'</tbody></table></div>';}
+function stats(){const r=scoped(),d=dueRows();return '<div class="ci-kpis">'+[['Atrasadas',d.filter(x=>x.due<today()).length],['Para hoje',d.filter(x=>x.due===today()).length],['Negócios ativos',r.filter(x=>x.type==='negocios'&&active(x)).length],['Protocolos em curso',r.filter(x=>['mediacao','credito'].includes(x.type)&&active(x)).length]].map(([l,v])=>'<div class="ops-card"><span>'+l+'</span><strong>'+v+'</strong></div>').join('')+'</div>';}
+function renderHome(){return stats()+'<div class="ci-section-title"><h3>Desenvolvimento de Negócio</h3><span>Escolha uma área de trabalho</span></div><div class="ci-modules">'+nav.map(t=>'<button type="button" class="ci-module" data-ci-module="'+t+'"><span class="ci-icon">'+types[t].icon+'</span><strong>'+types[t].title+'</strong><small>'+types[t].desc+'</small><span class="ci-enter">Abrir →</span></button>').join('')+'</div><section class="ci-today"><div class="ci-section-title"><h3>Agenda — prioridades</h3><button class="action-btn small" data-ci-module="agenda">Ver agenda</button></div>'+table(dueRows().slice(0,8))+'</section>';}
+function scopedModule(t){return scoped().filter(r=>r.type===t||(t==='openhouse'&&r.type==='presence')||(t==='agenda'&&r.due&&active(r)&&r.type!=='openhouse'));}
+function matching(r){return !filter||normText([r.title,r.partner,r.ref,r.owner,r.status,r.next,r.notes].join(' ')).includes(normText(filter));}
+function form(record){let t=record.type,cfg=types[t],val=(k)=>h(record[k]||'');
+ const opts=(arr,v)=>arr.map(x=>'<option value="'+h(x)+'" '+(x===v?'selected':'')+'>'+h(x)+'</option>').join('');
+ const eventOpts=records.filter(r=>r.type==='openhouse').map(r=>'<option value="'+h(r.id)+'" '+(record.event===r.id?'selected':'')+'>'+h(r.title)+' — '+fmtDate(r.date)+'</option>').join('');
+ return '<section class="ci-editor" id="ciEditor"><div class="ci-section-title"><h3>'+ (record.id?'Editar ':'Novo ')+cfg.label+'</h3><button type="button" class="action-btn small" data-ci-close>Fechar</button></div><form id="ciForm"><input type="hidden" name="type" value="'+t+'"><input type="hidden" name="id" value="'+val('id')+'"><input type="hidden" name="parent" value="'+val('parent')+'"><div class="ci-fields"><label>Assunto *<input name="title" required value="'+val('title')+'" placeholder="Designação"></label><label>Gestora *<input name="owner" required list="ciOwners" value="'+val('owner')+'"></label><label>Parceiro / agência<input name="partner" list="ciPartnerNames" value="'+val('partner')+'"></label><label>Ref. imóvel / CRM<input name="ref" value="'+val('ref')+'"></label><label>Data *<input name="date" type="date" value="'+(val('date')||today())+'" required></label><label>Estado *<select name="status">'+opts(cfg.statuses,record.status||cfg.statuses[0])+'</select></label>'+(t==='presence'?'<label>Open House *<select name="event" required><option value="">Selecionar evento</option>'+eventOpts+'</select></label>':'')+(t==='openhouse'?'<label>Hora<input type="time" name="time" value="'+val('time')+'"></label><label>Local<input name="location" value="'+val('location')+'"></label>':'')+(t==='negocios'||t==='oportunidades'?'<label>Valor estimado (€)<input type="number" min="0" step="0.01" name="value" value="'+val('value')+'"></label><label>Financiamento<select name="funding"><option value="">Por apurar</option>'+opts(['Necessita','Capitais próprios','Encaminhado Finance'],record.funding)+'</select></label>':'')+'<label>Próxima ação<input name="next" value="'+val('next')+'" placeholder="Contacto, reunião, proposta..."></label><label>Prazo<input type="date" name="due" value="'+val('due')+'"></label></div><label class="wide-field">Feedback / notas<textarea name="notes" placeholder="Resultado do contacto, objeções, próximos passos">'+val('notes')+'</textarea></label><div class="ci-actions"><button class="action-btn accent" type="submit">Guardar registo</button>'+(record.id?'<button type="button" class="action-btn small" data-ci-follow="'+h(record.id)+'">Criar tarefa associada</button><button type="button" class="action-btn small" data-ci-delete="'+h(record.id)+'">Eliminar registo</button>':'')+'</div></form></section>';
+}
+let draft=null;
+function renderModule(t){let cfg=types[t];let rows=scopedModule(t).filter(matching).sort((a,b)=>(a.due||a.date||'9999').localeCompare(b.due||b.date||'9999'));return '<div class="ci-section-title"><div><h3>'+cfg.title+'</h3><span>'+cfg.desc+'</span></div><div class="ci-actions">'+(t==='openhouse'?'<button class="action-btn small" data-ci-new="presence">+ Presença</button>':'')+'<button class="action-btn accent" data-ci-new="'+t+'">+ Novo '+cfg.label.toLowerCase()+'</button></div></div>'+(t==='openhouse'?'<p class="procedure-note">Registe cada evento e as presenças. Quando marcar uma presença como Presente ou Faltou, ficam criadas as tarefas de follow-up a 1, 3, 7, 15 e 30 dias, sem duplicação.</p>':'')+(t==='agenda'?stats():'')+(draft?form(draft):'')+'<div class="ci-search"><label>Pesquisar no módulo<input id="ciSearch" value="'+h(filter)+'" placeholder="Parceiro, estado, referência..."></label><span>'+rows.length+' registos</span></div>'+table(rows);}
+function productivity(){let base=scoped().filter(r=>period==='all'||(r.date||'').slice(0,7)===today().slice(0,7));const people=owners().filter(x=>!owner||x===owner);let cols=['Gestora','Parceiros contactados','Mediação assinada/ativa','Crédito assinado/ativo','Visitas / negócios','Escrituras','Oportunidades convertidas','Tarefas concluídas'];let rr=people.map(p=>{let a=base.filter(r=>r.owner===p),n=(t,states)=>a.filter(r=>r.type===t&&(!states||states.includes(r.status))).length;return [p,n('parceiros',['Contactado','Reunião','Ativo']),n('mediacao',['Assinado','Ativado']),n('credito',['Assinado','Ativado']),n('negocios'),n('negocios',['Escritura']),n('oportunidades',['Convertida']),n('agenda',['Concluída'])]});return '<div class="ci-section-title"><h3>Produtividade</h3><label>Período <select id="ciPeriod"><option value="all" '+(period==='all'?'selected':'')+'>Todos os registos</option><option value="month" '+(period==='month'?'selected':'')+'>Mês atual (data do registo)</option></select></label></div><p class="procedure-note">Contagens de registos atuais por gestora; não representam atividade histórica de alterações nem resultados da carteira importada.</p><div class="table-wrap"><table><thead><tr>'+cols.map(x=>'<th>'+h(x)+'</th>').join('')+'</tr></thead><tbody>'+rr.map(a=>'<tr>'+a.map((x,i)=>'<td class="'+(i?'num':'')+'">'+h(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><h3>Metas indicativas semanais</h3><div class="ci-kpis">'+[['Novos parceiros','25'],['Reuniões','5'],['Mediação concluída','2'],['Crédito concluído','2']].map(([l,v])=>'<div class="ops-card"><span>'+l+'</span><strong>'+v+'</strong></div>').join('')+'</div><p class="procedure-note">Metas propostas; ajustar à capacidade e validar com a Direção.</p>';}
+function render(){host.innerHTML='<div class="ci-top"><button class="action-btn small" data-ci-module="home">⌂ Centro de trabalho</button><label>Gestora <select id="ciOwner"><option value="">Todas</option>'+owners().map(o=>'<option '+(o===owner?'selected':'')+'>'+h(o)+'</option>').join('')+'</select></label><div class="ci-actions"><button class="action-btn small" data-ci-export>Exportar backup</button><button class="action-btn small" data-ci-import>Importar backup</button><input id="ciImportFile" type="file" accept=".json,application/json" hidden></div></div><div class="ci-local">Arquivo de trabalho local neste navegador — exporte cópias de segurança. Ainda não sincronizado com a pasta Central.</div><p role="status" class="ci-notice">'+h(notice)+'</p>'+(current==='home'?renderHome():current==='produtividade'?productivity():renderModule(current))+'<datalist id="ciOwners">'+owners().map(x=>'<option value="'+h(x)+'">').join('')+'</datalist><datalist id="ciPartnerNames">'+[...new Set((PARTNERS.items||[]).map(r=>r.empresa).filter(Boolean))].map(x=>'<option value="'+h(x)+'">').join('')+'</datalist>';if(roster)roster.hidden=current!=='parceiros';}
+function addFollowups(next,r){if(r.type!=='presence'||!['Presente','Faltou'].includes(r.status))return next;const event=next.find(x=>x.id===r.event&&x.type==='openhouse');if(!event||event.status==='Cancelada')return next;let base=event.date;if(!base)return next;for(const [n,b,action] of [[1,true,'Contactar e recolher feedback'],[3,true,'Confirmar clientes, visitas e protocolos'],[7,false,'Avaliar promoção e propostas'],[15,false,'Reativar e acompanhar pendências'],[30,false,'Apurar conversão e resultados']]){const id='follow-'+r.id+'-'+n;const existing=next.find(x=>x.id===id);if(existing){if(existing.status==='Pendente'){Object.assign(existing,{due:days(base,n,b),owner:r.owner,partner:r.partner,ref:event.ref||r.ref});}continue;}next.push({id,type:'agenda',title:'Open House • '+action,partner:r.partner,ref:event.ref||r.ref,owner:r.owner,date:today(),status:'Pendente',next:action,due:days(base,n,b),notes:'Participação: '+r.title,parent:r.id,updated:new Date().toISOString()});}return next;}
+function save(formEl){let data=Object.fromEntries(new FormData(formEl));for(const k in data)data[k]=String(data[k]).trim();if(!types[data.type]?.statuses?.includes(data.status)||!data.title||!data.owner||!data.date)return;const old=records.find(x=>x.id===data.id);let r={...old,...data,id:data.id||uid(),updated:new Date().toISOString()};if(r.type==='presence'&&!records.some(x=>x.id===r.event&&x.type==='openhouse')){notice='Selecione uma Open House válida.';render();return;}if((r.next&&!r.due)||(!r.next&&r.due)||(active(r)&&['mediacao','credito','parceiros','negocios','oportunidades','agenda'].includes(r.type)&&(!r.next||!r.due))){notice='Para registos ativos indique a próxima ação e o prazo.';draft=r;render();return;}let next=records.filter(x=>x.id!==r.id).map(x=>({...x}));next.push(r);addFollowups(next,r);if(r.type==='openhouse'&&r.status==='Cancelada'){const ids=new Set(next.filter(x=>x.type==='presence'&&x.event===r.id).map(x=>x.id));next.filter(x=>x.type==='agenda'&&ids.has(x.parent)&&x.status==='Pendente').forEach(x=>x.status='Cancelada');}if(r.type==='openhouse'&&r.status!=='Cancelada')next.filter(x=>x.type==='presence'&&x.event===r.id).forEach(x=>addFollowups(next,x));if(persist(next)){notice='Registo guardado.';draft=null;editing='';}render();}
+function loadModule(t){if(t!=='home'&&!nav.includes(t))return;current=t;draft=null;filter='';notice='';render();}
+host.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-ci-module'))return loadModule(b.dataset.ciModule);
+ if(b.hasAttribute('data-ci-new')){draft={type:b.dataset.ciNew,owner:owner,date:today()};render();document.getElementById('ciEditor')?.scrollIntoView({block:'nearest'});}
+ if(b.hasAttribute('data-ci-close')){draft=null;render();}
+ if(b.hasAttribute('data-ci-edit')){let r=records.find(x=>x.id===b.dataset.ciEdit);if(!r)return;current=r.type==='presence'?'openhouse':r.type;draft={...r};filter='';render();document.getElementById('ciEditor')?.scrollIntoView({block:'nearest'});}
+ if(b.hasAttribute('data-ci-follow')){let r=records.find(x=>x.id===b.dataset.ciFollow);if(!r)return;current='agenda';draft={type:'agenda',title:'Seguimento: '+r.title,partner:r.partner,ref:r.ref,owner:r.owner,date:today(),parent:r.id,next:r.next||'Contactar',due:r.due||today()};render();}
+ if(b.hasAttribute('data-ci-delete')){let r=records.find(x=>x.id===b.dataset.ciDelete);if(!r)return;if(records.some(x=>x.event===r.id||x.parent===r.id)){notice='Existem registos associados. Termine ou elimine os dependentes primeiro.';render();return;}if(confirm('Eliminar este registo local?')){if(persist(records.filter(x=>x.id!==r.id))){draft=null;notice='Registo eliminado.';}render();}}
+ if(b.hasAttribute('data-ci-export')){const blob=new Blob([JSON.stringify({format:'capital-operacional',version:1,records},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Capital_Parceiros_backup_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+ if(b.hasAttribute('data-ci-import'))document.getElementById('ciImportFile').click();
+});
+host.addEventListener('submit',e=>{if(e.target.id==='ciForm'){e.preventDefault();save(e.target);}});
+host.addEventListener('input',e=>{if(e.target.id==='ciSearch'){filter=e.target.value;const rows=scopedModule(current).filter(matching).sort((a,b)=>(a.due||a.date||'9999').localeCompare(b.due||b.date||'9999'));host.querySelector('.ci-table tbody').innerHTML=recordRows(rows);host.querySelector('.ci-search span').textContent=rows.length+' registos';}});
+host.addEventListener('change',async e=>{if(e.target.id==='ciOwner'){owner=e.target.value;draft=null;render();}if(e.target.id==='ciPeriod'){period=e.target.value;render();}if(e.target.id==='ciImportFile'&&e.target.files[0]){try{const obj=JSON.parse(await e.target.files[0].text());if(obj.format!=='capital-operacional'||obj.version!==1||!Array.isArray(obj.records)||obj.records.some(r=>!r||typeof r.id!=='string'||!types[r.type]?.statuses?.includes(r.status)||typeof r.title!=='string'||typeof r.owner!=='string'||typeof r.date!=='string'))throw Error('Formato inválido');const map=new Map(records.map(r=>[r.id,r]));let conflicts=0;for(const r of obj.records){const old=map.get(r.id);if(old&&JSON.stringify(old)!==JSON.stringify(r)){conflicts++;continue;}map.set(r.id,r);}if(persist([...map.values()]))notice='Backup importado. '+conflicts+' conflitos mantidos na versão local.';}catch(err){notice='Importação recusada: '+err.message;}render();}});
+render();
+})();
+
+</script>
+<script>
+(() => {
+  const dialog = document.getElementById('capital-entry');
+  const app = document.querySelector('.app-shell');
+  const form = document.getElementById('capital-entry-form');
+  const password = document.getElementById('capital-entry-password');
+  const status = document.getElementById('capital-entry-status');
+  dialog.addEventListener('cancel', event => event.preventDefault());
+  dialog.showModal();
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    try {
+      const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(password.value));
+      const digest = Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('');
+      if (digest !== '8eb129401724dc94fe4b29f3a68e649d513a6c4a3b84b183f71467265fb01d25') {
+        status.textContent = 'Palavra-passe incorreta.';
+        password.select();
+        return;
+      }
+      password.value = '';
+      app.hidden = false;
+      dialog.close();
+    } catch {
+      status.textContent = 'Abra a demonstração num navegador atualizado através de HTTPS.';
+    }
+  });
+})();
+</script>
+</body></html>
